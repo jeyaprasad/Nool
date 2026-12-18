@@ -1,0 +1,199 @@
+/* Nool design tokens — semantic tokens (Sunrise light default, Midnight lamp under [data-theme="dark"]). */
+
+:root {
+  /* Semantic surfaces & backgrounds — Sunrise light default */
+  --bg: linear-gradient(180deg, #FFF6E5 0%, #FFE9F0 52%, #E6F3FF 100%);
+  --bg-top: #FFF6E5;
+  --bg-glow-1: rgba(124, 203, 255, 0.24);
+  --bg-glow-2: rgba(201, 170, 255, 0.22);
+  --bg-glow-pink: rgba(255, 143, 181, 0.22);
+  --kolam-dot: rgba(42, 27, 94, 0.055);
+  --surface: #FFFFFF;
+  --surface-2: #FFF9ED;
+  --surface-border: #8A7FB5;
+  --surface-hairline: rgba(42, 27, 94, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-rail-bg: #FFFFFF;
+  --nav-active-bg: #7CCBFF;
+  --nav-active-text: #1B1450;
+  --sticky-bg: rgba(230, 243, 255, 0.94);
+  --sticky-fade-from: rgba(230, 243, 255, 0);
+  --card-shadow: 0 2px 8px rgba(42, 27, 94, 0.06), 0 10px 26px rgba(42, 27, 94, 0.08);
+
+  /* Semantic typography */
+  --text: #2A1B5E;
+  --text-muted: #5B5690;
+  --display-ink: #2A1B5E;
+
+  /* Gold lamp & interactive accents */
+  --gold-0: #FFD36E;
+  --gold-1: #FFB52E;
+  --gold-edge: #905700;
+  --gold-done-0: #F0B435;
+  --gold-done-1: #CC8908;
+  --gold-text: #855100;
+  --gold-halo: rgba(255, 181, 46, 0.22);
+  --gold-halo-soft: rgba(255, 211, 110, 0.10);
+  --on-lamp: #2C1E00;
+  --focus-ring: #2A1B5E;
+  --card-selected-border: var(--gold-edge);
+  --lamp-glow: 0 3px 0 var(--gold-edge), 0 6px 18px rgba(255, 181, 46, 0.30);
+  --node-done-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.36), 0 4px 14px rgba(204, 137, 8, 0.26);
+  --node-glow: 0 0 22px rgba(255, 181, 46, 0.42), 0 6px 16px rgba(42, 27, 94, 0.16);
+  --node-ring-outer: #B87400;
+  --node-current-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 0 0 4px var(--bg-top), 0 0 0 7px var(--node-ring-outer), var(--node-glow);
+
+  /* Jewel fills (fills & borders only; letters always --jewel-ink #1B1450) */
+  --jewel-sky: #7CCBFF;
+  --jewel-pink: #FF8FB5;
+  --jewel-lilac: #C9AAFF;
+  --jewel-sun: #FFE27A;
+  --jewel-ink: #1B1450;
+
+  /* Banner & path */
+  --banner-bg: var(--jewel-lilac);
+  --banner-sheen: rgba(255, 255, 255, 0.32);
+  --banner-text: var(--jewel-ink);
+  --banner-sub: #2A1B5E;
+  --banner-rule: var(--gold-edge);
+  --ribbon-track: #D0C5EB;
+
+  /* Feedback & progress */
+  --feedback-ok-bg: #D8F8E8;
+  --feedback-ok-text: #0B6B4A;
+  --feedback-no-bg: #FFE9E0;
+  --feedback-no-text: #8A3B1F;
+  --progress-track: #E4DCF0;
+
+  /* Lesson tiles by position (Sunrise uses jewel fills; Dark overrides to Midnight card surface) */
+  --tile-bg-1: var(--jewel-sky);
+  --tile-bg-2: var(--jewel-lilac);
+  --tile-bg-3: var(--jewel-sun);
+  --tile-bg-4: var(--jewel-sky);
+  --tile-text-pos: var(--jewel-ink);
+  --tile-roman-pos: var(--jewel-ink);
+  --tile-selected-bg: var(--gold-0);
+  --tile-selected-border: var(--text);
+  --tile-selected-text: var(--on-lamp);
+  --explore-bg-1: var(--jewel-sky);
+  --explore-bg-2: var(--jewel-lilac);
+  --explore-bg-3: var(--jewel-sun);
+
+  /* Radii & Type scale */
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+  --radius-banner: 28px;
+  --radius-button: 16px;
+  --radius-chip: 16px;
+
+  --font-tamil: 'Noto Sans Tamil', sans-serif;
+  --font-tamil-display: 'Tiro Tamil', serif;
+  --font-en: 'Atkinson Hyperlegible', sans-serif;
+
+  --size-wordmark: 76px;
+  --size-lesson-letter: 66px;
+  --size-page-title: 27px;
+  --size-body-max: 20px;
+  --size-body-min: 18px;
+  --size-en-secondary-max: 18px;
+  --size-en-secondary-min: 15px;
+  --size-tab-label: 14px;
+
+  /* Layout */
+  --tab-bar-height: 80px;
+  --touch-target-min: 48px;
+  --design-width: 390px;
+  --design-height: 844px;
+  --desktop-rail-breakpoint: 1024px;
+  --content-column-max: 560px;
+
+  /* Legacy unused tokens (kept temporarily until Step 4 cleanup) */
+  --ink: #2B2118;
+  --ink-2: #5A4B3C;
+  --teal: #0B7A7A;
+  --teal-dark: #0A5E5E;
+  --teal-tint: #E6F5F5;
+  --teal-line: #BFE3E3;
+  --ruby: #8E1B2E;
+  --gold: #D4A017;
+  --gold-light: #F6D675;
+  --saffron: #F28C1E;
+  --leaf: #2E9E5B;
+  --coral: #E4572E;
+  --sand: #E9E0CC;
+  --line: #F0E4C8;
+  --bg-warm: #F6EFE0;
+  --leaf-tint: #EAF7F0;
+  --coral-tint: #FDF0EC;
+  --shadow-card: 0 1px 2px rgba(43, 33, 24, 0.06), 0 8px 24px rgba(43, 33, 24, 0.08);
+  --shadow-soft: 0 2px 6px rgba(43, 33, 24, 0.06), 0 12px 28px rgba(43, 33, 24, 0.10);
+  --shadow-teal-glow: 0 4px 14px rgba(11, 122, 122, 0.28), 0 1px 3px rgba(10, 94, 94, 0.20);
+  --shadow-sheet: 0 -4px 24px rgba(43, 33, 24, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: linear-gradient(180deg, #14173A 0%, #1E2257 100%);
+  --bg-top: #14173A;
+  --bg-glow-1: rgba(90, 63, 154, 0.34);
+  --bg-glow-2: rgba(255, 194, 75, 0.10);
+  --bg-glow-pink: rgba(90, 63, 154, 0.34);
+  --kolam-dot: rgba(246, 241, 227, 0.055);
+  --surface: #232862;
+  --surface-2: #2B3070;
+  --surface-border: #7E84C2;
+  --surface-hairline: rgba(169, 173, 219, 0.20);
+  --nav-bg: rgba(20, 23, 58, 0.88);
+  --nav-rail-bg: #14173A;
+  --nav-active-bg: #343A94;
+  --nav-active-text: #F6F1E3;
+  --sticky-bg: rgba(30, 34, 87, 0.94);
+  --sticky-fade-from: rgba(30, 34, 87, 0);
+  --card-shadow: 0 2px 6px rgba(8, 10, 28, 0.30), 0 12px 28px rgba(8, 10, 28, 0.38);
+
+  --text: #F6F1E3;
+  --text-muted: #A9ADDB;
+  --display-ink: #FFE3A8;
+
+  --gold-0: #FFC24B;
+  --gold-1: #F29A1F;
+  --gold-edge: #784600;
+  --gold-done-0: #E8A21A;
+  --gold-done-1: #B97A10;
+  --gold-text: #FFC24B;
+  --gold-halo: rgba(255, 194, 75, 0.24);
+  --gold-halo-soft: rgba(255, 227, 168, 0.08);
+  --on-lamp: #2C1E00;
+  --focus-ring: #FFC24B;
+  --card-selected-border: var(--gold-0);
+  --lamp-glow: 0 3px 0 var(--gold-edge), 0 4px 18px rgba(255, 194, 75, 0.32), 0 0 24px rgba(255, 194, 75, 0.16);
+  --node-done-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.24), 0 4px 14px rgba(232, 162, 26, 0.24);
+  --node-glow: 0 0 26px rgba(255, 194, 75, 0.45), 0 6px 18px rgba(8, 10, 28, 0.42);
+  --node-ring-outer: #FFE3A8;
+  --node-current-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 0 0 4px var(--bg-top), 0 0 0 7px var(--node-ring-outer), var(--node-glow);
+
+  --banner-bg: linear-gradient(135deg, #343A94 0%, #5A3F9A 100%);
+  --banner-sheen: rgba(255, 227, 168, 0.16);
+  --banner-text: #F6F1E3;
+  --banner-sub: #C6CAF0;
+  --banner-rule: #FFC24B;
+  --ribbon-track: #3A4090;
+
+  --feedback-ok-bg: rgba(63, 213, 154, 0.14);
+  --feedback-ok-text: #3FD59A;
+  --feedback-no-bg: rgba(255, 154, 122, 0.14);
+  --feedback-no-text: #FF9A7A;
+  --progress-track: #2B3070;
+
+  --tile-bg-1: var(--surface);
+  --tile-bg-2: var(--surface);
+  --tile-bg-3: var(--surface);
+  --tile-bg-4: var(--surface);
+  --tile-text-pos: var(--display-ink);
+  --tile-roman-pos: var(--text-muted);
+  --tile-selected-bg: var(--surface-2);
+  --tile-selected-border: var(--gold-0);
+  --tile-selected-text: var(--display-ink);
+  --explore-bg-1: var(--surface);
+  --explore-bg-2: var(--surface);
+  --explore-bg-3: var(--surface);
+}

@@ -1,0 +1,25 @@
+{
+  "unit": 1,
+  "title": { "ta": "உயிர் எழுத்துகள்", "en": "Vowels" },
+  "letters": [
+    { "letter": "அ", "roman": "a",  "length": "short" },
+    { "letter": "ஆ", "roman": "ā",  "length": "long"  },
+    { "letter": "இ", "roman": "i",  "length": "short" },
+    { "letter": "ஈ", "roman": "ī",  "length": "long"  },
+    { "letter": "உ", "roman": "u",  "length": "short" },
+    { "letter": "ஊ", "roman": "ū",  "length": "long"  },
+    { "letter": "எ", "roman": "e",  "length": "short" },
+    { "letter": "ஏ", "roman": "ē",  "length": "long"  },
+    { "letter": "ஐ", "roman": "ai", "length": "long"  },
+    { "letter": "ஒ", "roman": "o",  "length": "short" },
+    { "letter": "ஓ", "roman": "ō",  "length": "long"  },
+    { "letter": "ஔ", "roman": "au", "length": "long"  }
+  ],
+  "lessons": [
+    { "id": 1, "letters": ["அ", "ஆ", "இ", "ஈ"] },
+    { "id": 2, "letters": ["உ", "ஊ", "எ", "ஏ"] },
+    { "id": 3, "letters": ["ஐ", "ஒ", "ஓ", "ஔ"] },
+    { "id": 4, "type": "short-vs-long" },
+    { "id": 5, "type": "review" }
+  ]
+}
