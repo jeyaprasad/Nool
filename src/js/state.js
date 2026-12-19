@@ -8,6 +8,7 @@ const DEFAULT_STATE = {
   dailyGoal: 10,
   textSize: 'medium',
   sound: true,
+  theme: 'system',
   onboarded: false,
   streak: 0,
   lastLessonDate: null,
@@ -41,6 +42,7 @@ function normalizeState(raw) {
   if (!['starter', 'reader', 'scholar'].includes(merged.level)) merged.level = 'starter';
   if (![5, 10, 15].includes(Number(merged.dailyGoal))) merged.dailyGoal = 10;
   if (!['medium', 'large'].includes(merged.textSize)) merged.textSize = 'medium';
+  if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
   merged.sound = Boolean(merged.sound);
   merged.onboarded = Boolean(merged.onboarded);
   merged.streak = Math.max(0, Number(merged.streak) || 0);

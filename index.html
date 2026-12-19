@@ -5,6 +5,25 @@
   <title>நூல்</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFF6E5">
+  <script>
+    (function () {
+      var pref = 'system';
+      try {
+        var raw = localStorage.getItem('nool_state_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system')) {
+            pref = parsed.theme;
+          }
+        }
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var resolved = dark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = resolved;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', resolved === 'dark' ? '#14173A' : '#FFF6E5');
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="public/icons/icon-192.png">
   <link rel="stylesheet" href="src/css/tokens.css">
@@ -33,6 +52,9 @@
       </button>
     </nav>
     <main id="app" class="app-main"></main>
+    <button type="button" id="theme-corner-toggle" class="theme-corner-btn" aria-label="Switch to dark theme">
+      <svg class="icon" width="22" height="22" aria-hidden="true"><use data-theme-icon href="public/icons/sprite.svg#icon-moon"></use></svg>
+    </button>
   </div>
 
   <!-- 1. Welcome -->
@@ -205,47 +227,49 @@
   <!-- 5. Lesson Complete -->
   <template id="screen-lesson-complete">
     <section class="screen complete-screen" aria-labelledby="complete-title">
-      <svg viewBox="0 0 390 40" width="342" height="30" aria-hidden="true">
-        <g fill="var(--gold-1)">
-          <circle cx="40" cy="20" r="6"/>
-          <circle cx="350" cy="24" r="6"/>
-        </g>
-        <g fill="var(--jewel-sky)">
-          <circle cx="110" cy="12" r="5"/>
-          <circle cx="280" cy="14" r="5"/>
-        </g>
-        <g fill="var(--jewel-pink)">
-          <circle cx="75" cy="26" r="4"/>
-          <circle cx="315" cy="22" r="4"/>
-        </g>
-      </svg>
+      <div class="complete-body">
+        <svg viewBox="0 0 390 40" width="342" height="30" aria-hidden="true">
+          <g fill="var(--gold-1)">
+            <circle cx="40" cy="20" r="6"/>
+            <circle cx="350" cy="24" r="6"/>
+          </g>
+          <g fill="var(--jewel-sky)">
+            <circle cx="110" cy="12" r="5"/>
+            <circle cx="280" cy="14" r="5"/>
+          </g>
+          <g fill="var(--jewel-pink)">
+            <circle cx="75" cy="26" r="4"/>
+            <circle cx="315" cy="22" r="4"/>
+          </g>
+        </svg>
 
-      <div class="mascot-slot mascot-slot--complete" data-mascot-slot="complete" aria-hidden="true">
-        <img class="mascot-img mascot-img--complete" src="public/mascot/monkey-leaf.webp" width="130" height="176" decoding="async" alt="" aria-hidden="true">
-      </div>
-
-      <h1 id="complete-title" class="tt complete-title">பாடம் முடிந்தது!</h1>
-      <div class="en complete-subtitle">Lesson complete · மிகச் சிறப்பு!</div>
-
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-card-icon">
-            <svg class="icon path-stat-icon--streak" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-flame"></use></svg>
-          </div>
-          <div class="stat-card-value" data-complete-streak>நாள் 1</div>
-          <div class="stat-card-label">தொடர்ச்சி</div>
+        <div class="mascot-slot mascot-slot--complete" data-mascot-slot="complete" aria-hidden="true">
+          <img class="mascot-img mascot-img--complete" src="public/mascot/monkey-leaf.webp" width="164" height="222" decoding="async" alt="" aria-hidden="true">
         </div>
-        <div class="stat-card">
-          <div class="stat-card-icon">
-            <svg class="icon path-stat-icon--leaf" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-leaf"></use></svg>
+
+        <h1 id="complete-title" class="tt complete-title">பாடம் முடிந்தது!</h1>
+        <div class="en complete-subtitle">Lesson complete · மிகச் சிறப்பு!</div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-icon">
+              <svg class="icon path-stat-icon--streak" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-flame"></use></svg>
+            </div>
+            <div class="stat-card-value" data-complete-streak>நாள் 1</div>
+            <div class="stat-card-label">தொடர்ச்சி</div>
           </div>
-          <div class="stat-card-value" data-complete-leaf>1</div>
-          <div class="stat-card-label">ஓலை</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-icon"><span class="stat-card-xp">XP</span></div>
-          <div class="stat-card-value" data-complete-xp>+40</div>
-          <div class="stat-card-label">புள்ளிகள்</div>
+          <div class="stat-card">
+            <div class="stat-card-icon">
+              <svg class="icon path-stat-icon--leaf" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-leaf"></use></svg>
+            </div>
+            <div class="stat-card-value" data-complete-leaf>1</div>
+            <div class="stat-card-label">ஓலை</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon"><span class="stat-card-xp">XP</span></div>
+            <div class="stat-card-value" data-complete-xp>+40</div>
+            <div class="stat-card-label">புள்ளிகள்</div>
+          </div>
         </div>
       </div>
 
@@ -312,6 +336,14 @@
           <span>ஒலி</span>
           <span class="setting-value" data-setting-val="sound">இயக்கம்</span>
         </button>
+        <div class="setting-row setting-row--theme">
+          <span id="setting-theme-label" class="setting-label--en">Theme</span>
+          <div class="theme-chips" role="group" aria-labelledby="setting-theme-label">
+            <button type="button" class="theme-chip" data-theme-choice="system" aria-pressed="true">System</button>
+            <button type="button" class="theme-chip" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="theme-chip" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
       </div>
     </section>
   </template>
@@ -324,12 +356,22 @@
 
       <div class="practice-cards">
         <div class="hub-card">
-          <div class="tt hub-card-title">உயிர் எழுத்துகள்</div>
+          <div class="hub-card-head">
+            <span class="hub-card-chip hub-card-chip--sky" aria-hidden="true">
+              <svg class="icon" width="22" height="22"><use href="public/icons/sprite.svg#icon-book-open"></use></svg>
+            </span>
+            <div class="tt hub-card-title">உயிர் எழுத்துகள்</div>
+          </div>
           <div class="en hub-card-sub">Review all 12 Tamil vowels (அ – ஔ)</div>
           <button type="button" class="btn pri" data-action="practice-all">தொடங்கு</button>
         </div>
         <div class="hub-card">
-          <div class="hub-card-heading">குறில் · நெடில்</div>
+          <div class="hub-card-head">
+            <span class="hub-card-chip hub-card-chip--lilac" aria-hidden="true">
+              <svg class="icon" width="22" height="22"><use href="public/icons/sprite.svg#icon-target"></use></svg>
+            </span>
+            <div class="hub-card-heading">குறில் · நெடில்</div>
+          </div>
           <div class="en hub-card-sub">Short vs Long vowel pairs</div>
           <button type="button" class="btn sec" data-action="practice-pairs">தொடங்கு</button>
         </div>

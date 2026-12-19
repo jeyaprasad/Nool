@@ -42,3 +42,24 @@ built with limited Antigravity credits — a framework's build pipeline and
 bundle size work against both goals, and the native API gets smooth
 transitions without one. Revisit only if app.js/state.js/path.js/lesson.js
 become genuinely unmanageable once real lesson logic exists — not before.
+
+
+## Run locally and deploy
+
+Nool is a static site with no build step. Because service workers only register on
+`https://` or `http://localhost`, serve the project root over HTTP locally rather
+than opening `index.html` with `file://`:
+
+```sh
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080/`.
+
+For free static hosting (Cloudflare Pages, Netlify, GitHub Pages, or similar),
+deploy the repository root (`index.html`, `manifest.webmanifest`,
+`service-worker.js`, `_headers`, `public/`, `src/`). No build command is needed
+(leave build command empty and publish directory `.`). Hosts that support
+`_headers` (Cloudflare Pages and Netlify) will automatically apply the
+revalidation headers for HTML/service-worker and immutable long-term caching for
+fonts, icons, and mascot assets.

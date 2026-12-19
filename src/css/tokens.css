@@ -34,14 +34,20 @@
   --gold-text: #855100;
   --gold-halo: rgba(255, 181, 46, 0.22);
   --gold-halo-soft: rgba(255, 211, 110, 0.10);
+  --pri-disabled-bg: #E6DFCE;
+  --pri-disabled-text: #5B5690;
+  --pri-disabled-border: #C2B8A3;
   --on-lamp: #2C1E00;
   --focus-ring: #2A1B5E;
   --card-selected-border: var(--gold-edge);
-  --lamp-glow: 0 3px 0 var(--gold-edge), 0 6px 18px rgba(255, 181, 46, 0.30);
+  --lamp-glow: 0 6px 18px rgba(255, 181, 46, 0.30);
   --node-done-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.36), 0 4px 14px rgba(204, 137, 8, 0.26);
   --node-glow: 0 0 22px rgba(255, 181, 46, 0.42), 0 6px 16px rgba(42, 27, 94, 0.16);
   --node-ring-outer: #B87400;
   --node-current-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 0 0 4px var(--bg-top), 0 0 0 7px var(--node-ring-outer), var(--node-glow);
+  --locked-bg: #EDE7FA;
+  --locked-border: #7569A6;
+  --locked-icon: #3F3573;
 
   /* Jewel fills (fills & borders only; letters always --jewel-ink #1B1450) */
   --jewel-sky: #7CCBFF;
@@ -56,7 +62,7 @@
   --banner-text: var(--jewel-ink);
   --banner-sub: #2A1B5E;
   --banner-rule: var(--gold-edge);
-  --ribbon-track: #D0C5EB;
+  --ribbon-track: #7D72AC;
 
   /* Feedback & progress */
   --feedback-ok-bg: #D8F8E8;
@@ -72,9 +78,10 @@
   --tile-bg-4: var(--jewel-sky);
   --tile-text-pos: var(--jewel-ink);
   --tile-roman-pos: var(--jewel-ink);
-  --tile-selected-bg: var(--gold-0);
+  --tile-selected-bg: var(--text);
   --tile-selected-border: var(--text);
-  --tile-selected-text: var(--on-lamp);
+  --tile-selected-text: var(--surface);
+  --tile-selected-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--text), var(--card-shadow);
   --explore-bg-1: var(--jewel-sky);
   --explore-bg-2: var(--jewel-lilac);
   --explore-bg-3: var(--jewel-sun);
@@ -100,35 +107,12 @@
   --size-tab-label: 14px;
 
   /* Layout */
-  --tab-bar-height: 80px;
+  --tab-bar-height: 88px;
   --touch-target-min: 48px;
   --design-width: 390px;
   --design-height: 844px;
   --desktop-rail-breakpoint: 1024px;
   --content-column-max: 560px;
-
-  /* Legacy unused tokens (kept temporarily until Step 4 cleanup) */
-  --ink: #2B2118;
-  --ink-2: #5A4B3C;
-  --teal: #0B7A7A;
-  --teal-dark: #0A5E5E;
-  --teal-tint: #E6F5F5;
-  --teal-line: #BFE3E3;
-  --ruby: #8E1B2E;
-  --gold: #D4A017;
-  --gold-light: #F6D675;
-  --saffron: #F28C1E;
-  --leaf: #2E9E5B;
-  --coral: #E4572E;
-  --sand: #E9E0CC;
-  --line: #F0E4C8;
-  --bg-warm: #F6EFE0;
-  --leaf-tint: #EAF7F0;
-  --coral-tint: #FDF0EC;
-  --shadow-card: 0 1px 2px rgba(43, 33, 24, 0.06), 0 8px 24px rgba(43, 33, 24, 0.08);
-  --shadow-soft: 0 2px 6px rgba(43, 33, 24, 0.06), 0 12px 28px rgba(43, 33, 24, 0.10);
-  --shadow-teal-glow: 0 4px 14px rgba(11, 122, 122, 0.28), 0 1px 3px rgba(10, 94, 94, 0.20);
-  --shadow-sheet: 0 -4px 24px rgba(43, 33, 24, 0.12);
 }
 
 [data-theme="dark"] {
@@ -160,15 +144,22 @@
   --gold-done-0: #E8A21A;
   --gold-done-1: #B97A10;
   --gold-text: #FFC24B;
-  --gold-halo: rgba(255, 194, 75, 0.24);
-  --gold-halo-soft: rgba(255, 227, 168, 0.08);
+  --gold-halo: rgba(255, 194, 75, 0.14);
+  --gold-halo-soft: rgba(255, 227, 168, 0.04);
+  --pri-disabled-bg: #2B3070;
+  --pri-disabled-text: #9BA0D6;
+  --pri-disabled-border: #4A5094;
   --on-lamp: #2C1E00;
   --focus-ring: #FFC24B;
   --card-selected-border: var(--gold-0);
-  --lamp-glow: 0 3px 0 var(--gold-edge), 0 4px 18px rgba(255, 194, 75, 0.32), 0 0 24px rgba(255, 194, 75, 0.16);
+  --lamp-glow: 0 4px 18px rgba(255, 194, 75, 0.32), 0 0 24px rgba(255, 194, 75, 0.16);
   --node-done-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.24), 0 4px 14px rgba(232, 162, 26, 0.24);
   --node-glow: 0 0 26px rgba(255, 194, 75, 0.45), 0 6px 18px rgba(8, 10, 28, 0.42);
   --node-ring-outer: #FFE3A8;
+  --node-current-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 0 0 4px var(--bg-top), 0 0 0 7px var(--node-ring-outer), var(--node-glow);
+  --locked-bg: var(--surface);
+  --locked-border: #7E84C2;
+  --locked-icon: #B8BCEB;
   --node-current-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 0 0 4px var(--bg-top), 0 0 0 7px var(--node-ring-outer), var(--node-glow);
 
   --banner-bg: linear-gradient(135deg, #343A94 0%, #5A3F9A 100%);
@@ -176,7 +167,7 @@
   --banner-text: #F6F1E3;
   --banner-sub: #C6CAF0;
   --banner-rule: #FFC24B;
-  --ribbon-track: #3A4090;
+  --ribbon-track: #6B72BD;
 
   --feedback-ok-bg: rgba(63, 213, 154, 0.14);
   --feedback-ok-text: #3FD59A;
@@ -190,9 +181,10 @@
   --tile-bg-4: var(--surface);
   --tile-text-pos: var(--display-ink);
   --tile-roman-pos: var(--text-muted);
-  --tile-selected-bg: var(--surface-2);
+  --tile-selected-bg: #343A94;
   --tile-selected-border: var(--gold-0);
-  --tile-selected-text: var(--display-ink);
+  --tile-selected-text: var(--text);
+  --tile-selected-shadow: 0 0 0 2px var(--gold-0), var(--node-glow);
   --explore-bg-1: var(--surface);
   --explore-bg-2: var(--surface);
   --explore-bg-3: var(--surface);

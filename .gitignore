@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+test-results/
+playwright-report/
+.playwright/
+tools/screenshots/
+.vscode/
+.idea/

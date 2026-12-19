@@ -1,0 +1,20 @@
+/index.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/service-worker.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/public/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/public/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/public/mascot/*
+  Cache-Control: public, max-age=31536000, immutable

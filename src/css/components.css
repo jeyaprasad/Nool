@@ -31,6 +31,7 @@
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* Primary button: lamp gold gradient, --on-lamp text, darker bottom edge */
@@ -39,6 +40,15 @@
   color: var(--on-lamp);
   border-bottom: 3px solid var(--gold-edge);
   box-shadow: var(--lamp-glow);
+}
+
+.pri:disabled,
+.btn-banner:disabled {
+  opacity: 1;
+  background: var(--pri-disabled-bg);
+  color: var(--pri-disabled-text);
+  border: 1.5px solid var(--pri-disabled-border);
+  box-shadow: none;
 }
 
 /* Secondary button: outlined with --text ink and --surface-border (>= 3:1) */
@@ -152,13 +162,30 @@
 }
 
 .option-card-badge {
-  font-size: 24px;
-  color: var(--display-ink);
-  width: 92px;
+  font-size: 21px;
+  color: var(--jewel-ink);
+  width: auto;
+  min-width: 110px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
   white-space: nowrap;
   text-align: center;
   line-height: 1.3;
   flex-shrink: 0;
+}
+
+.option-card[data-level="starter"] .option-card-badge {
+  background: var(--jewel-sky);
+}
+
+.option-card[data-level="reader"] .option-card-badge {
+  background: var(--jewel-sun);
+}
+
+.option-card[data-level="scholar"] .option-card-badge {
+  background: var(--jewel-pink);
 }
 
 .option-card-title {
@@ -187,14 +214,33 @@
 
 @media (max-height: 759px) {
   .option-card {
-    gap: 12px;
-    padding: 12px 14px;
-    min-height: 64px;
+    gap: 10px;
+    padding: 8px 12px;
+    min-height: 54px;
   }
 
   .option-card-badge {
-    font-size: 22px;
-    width: 88px;
+    font-size: 19px;
+    width: auto;
+    min-width: 102px;
+    padding: 6px 12px;
+  }
+
+  .option-card-title {
+    font-size: 16px;
+    line-height: 1.38;
+  }
+
+  .option-card-sub {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .goal-chip {
+    min-height: 50px;
+    padding: 6px;
+    font-size: 15px;
+    line-height: 1.3;
   }
 }
 
@@ -283,9 +329,9 @@
 }
 
 .path-node.is-locked {
-  background: var(--surface);
-  color: var(--text-muted);
-  border: 1.5px solid var(--surface-border);
+  background: var(--locked-bg);
+  color: var(--locked-icon);
+  border: 2px solid var(--locked-border);
   box-shadow: var(--card-shadow);
   cursor: default;
 }
@@ -405,11 +451,11 @@
 }
 
 .lesson-tile.is-selected {
-  transform: scale(1.02);
+  transform: scale(1.03);
   border: 2.5px solid var(--tile-selected-border);
   background: var(--tile-selected-bg);
   color: var(--tile-selected-text);
-  box-shadow: var(--lamp-glow);
+  box-shadow: var(--tile-selected-shadow);
 }
 
 .lesson-tile.is-selected .lesson-tile-letter,
@@ -476,8 +522,8 @@
 
 .feedback-mascot-wrap {
   position: absolute;
-  right: 20px;
-  bottom: calc(100% - 22px);
+  right: 30px;
+  bottom: calc(100% - 25px);
   pointer-events: none;
   z-index: 2;
 }
@@ -618,16 +664,36 @@
 }
 
 .stat-card-icon {
-  height: 30px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.stats-row .stat-card:nth-child(1) .stat-card-icon {
+  background: var(--jewel-sun);
+}
+
+.stats-row .stat-card:nth-child(1) .path-stat-icon--streak {
+  color: var(--jewel-ink);
+}
+
+.stats-row .stat-card:nth-child(2) .stat-card-icon {
+  background: var(--feedback-ok-bg);
+}
+
+.stats-row .stat-card:nth-child(3) .stat-card-icon {
+  background: var(--jewel-sky);
+}
+
 .stat-card-xp {
   font-weight: 700;
-  color: var(--gold-text);
-  font-size: var(--size-body-max);
+  color: var(--jewel-ink);
+  font-size: 16px;
 }
 
 .stat-card-value {
@@ -670,6 +736,82 @@
 .setting-value {
   font-weight: 600;
   color: var(--gold-text);
+}
+
+.setting-row--theme {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 4px;
+  cursor: default;
+}
+
+.setting-label--en {
+  font-family: var(--font-en);
+  color: var(--text);
+}
+
+.theme-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-chip {
+  flex: 1;
+  min-height: var(--touch-target-min);
+  padding: 10px 8px;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.theme-chip:active {
+  transform: scale(0.98);
+}
+
+.theme-chip.is-selected {
+  border: 2px solid var(--card-selected-border);
+  background: var(--surface-2);
+  color: var(--display-ink);
+  font-weight: 700;
+  box-shadow: var(--card-shadow);
+}
+
+/* Desktop corner theme toggle (>= 900px only, hidden on mobile) */
+.theme-corner-btn {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .theme-corner-btn {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    border-radius: 50%;
+    border: 1.5px solid var(--surface-border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .theme-corner-btn:active {
+    transform: scale(0.96);
+  }
 }
 
 .hub-card {
@@ -848,6 +990,8 @@
 .audio-btn:focus-visible,
 .lesson-tile:focus-visible,
 .setting-row:focus-visible,
+.theme-chip:focus-visible,
+.theme-corner-btn:focus-visible,
 .vowel-card:focus-visible,
 .tab-btn:focus-visible,
 a:focus-visible,
@@ -865,6 +1009,8 @@ button:focus-visible {
   .audio-btn,
   .lesson-tile,
   .vowel-card,
+  .theme-chip,
+  .theme-corner-btn,
   .tab-btn {
     transition: none;
   }
@@ -876,6 +1022,8 @@ button:focus-visible {
   .audio-btn:active,
   .lesson-tile:active:not(:disabled),
   .vowel-card:active,
+  .theme-chip:active,
+  .theme-corner-btn:active,
   .tab-btn:active {
     transform: none;
   }

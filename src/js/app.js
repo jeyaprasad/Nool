@@ -18,9 +18,43 @@ let unitData = null;
 let lastTabScreen = 'path';
 let lastLessonSummary = null;
 
+const darkSchemeMedia = window.matchMedia?.('(prefers-color-scheme: dark)');
+
+function resolveTheme(themePref) {
+  if (themePref === 'dark') return 'dark';
+  if (themePref === 'light') return 'light';
+  return darkSchemeMedia?.matches ? 'dark' : 'light';
+}
+
+function syncThemeUi(state, resolved) {
+  const cornerBtn = document.getElementById('theme-corner-toggle');
+  if (cornerBtn) {
+    const isDark = resolved === 'dark';
+    cornerBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    const iconUse = cornerBtn.querySelector('[data-theme-icon]');
+    if (iconUse) {
+      iconUse.setAttribute('href', isDark ? 'public/icons/sprite.svg#icon-sun' : 'public/icons/sprite.svg#icon-moon');
+    }
+  }
+
+  document.querySelectorAll('[data-theme-choice]').forEach((chip) => {
+    const active = chip.dataset.themeChoice === state.theme;
+    chip.classList.toggle('is-selected', active);
+    chip.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function applyDocumentPreferences(state) {
   document.documentElement.lang = state.lang;
   document.body.classList.toggle('text-large', state.textSize === 'large');
+
+  const resolved = resolveTheme(state.theme);
+  document.documentElement.dataset.theme = resolved;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', resolved === 'dark' ? '#14173A' : '#FFF6E5');
+  }
+  syncThemeUi(state, resolved);
 }
 
 function updateNavChrome(screenName) {
@@ -205,6 +239,12 @@ function bindProfileScreen(root) {
     if (levelVal) levelVal.textContent = levelInfo.setting;
     if (textVal) textVal.textContent = state.textSize === 'medium' ? 'நடுத்தரம்' : 'Large';
     if (soundVal) soundVal.textContent = state.sound ? 'இயக்கம்' : 'Off';
+
+    root.querySelectorAll('[data-theme-choice]').forEach((chip) => {
+      const active = chip.dataset.themeChoice === state.theme;
+      chip.classList.toggle('is-selected', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
   };
 
   renderValues(getState());
@@ -232,6 +272,14 @@ function bindProfileScreen(root) {
   root.querySelector('[data-setting="sound"]')?.addEventListener('click', () => {
     const next = updateState({ sound: !getState().sound });
     renderValues(next);
+  });
+
+  root.querySelectorAll('[data-theme-choice]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const next = updateState({ theme: chip.dataset.themeChoice });
+      applyDocumentPreferences(next);
+      renderValues(next);
+    });
   });
 }
 
@@ -410,6 +458,20 @@ async function init() {
   } catch {
     unitData = { unit: 1, title: { ta: 'உயிர் எழுத்துகள்', en: 'Vowels' }, letters: [], lessons: [] };
   }
+
+  document.getElementById('theme-corner-toggle')?.addEventListener('click', () => {
+    const currentResolved = resolveTheme(getState().theme);
+    const nextTheme = currentResolved === 'dark' ? 'light' : 'dark';
+    const next = updateState({ theme: nextTheme });
+    applyDocumentPreferences(next);
+  });
+
+  darkSchemeMedia?.addEventListener?.('change', () => {
+    const current = getState();
+    if (current.theme === 'system') {
+      applyDocumentPreferences(current);
+    }
+  });
 
   document.querySelectorAll('#app-nav [data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {

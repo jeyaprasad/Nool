@@ -20,6 +20,11 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `index.html:333`: `"Explore · உயிர் எழுத்துகள் (12 Vowels)"` (Explore tab subtitle)
 - [ ] `index.html:334`: `"Tap any vowel to listen"` (Explore instruction text)
 
+- [ ] `index.html:338`: `"Theme"` (Profile Settings row label placeholder)
+- [ ] `index.html:340`: `"System"` (Theme selector chip placeholder)
+- [ ] `index.html:341`: `"Light"` (Theme selector chip placeholder)
+- [ ] `index.html:342`: `"Dark"` (Theme selector chip placeholder)
+
 ### `src/js/app.js`
 - [ ] `src/js/app.js:13`: `"Reader"` (Profile `நிலை` setting value when Reader is selected)
 - [ ] `src/js/app.js:14`: `"Scholar"` (Profile `நிலை` setting value when Scholar is selected)
@@ -40,6 +45,7 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `src/js/lesson.js:279` & `src/js/lesson.js:288`: `` `${question.target.letter} (${question.target.roman}) · ${question.target.length}` `` (Feedback detail using English `"short"` / `"long"` from `src/data/unit1-vowels.json`)
 
 ## Non-spec `aria-label` strings (screen-reader only)
+- [ ] `index.html:55` & `src/js/app.js:33`: `"Switch to dark theme"` / `"Switch to light theme"` (Desktop corner theme toggle button `aria-label`)
 - [ ] `index.html:114`: `"Learn path"`
 - [ ] `src/js/app.js:135`: `` `${item.letter} (${item.roman}), ${item.length}` ``
 - [ ] `src/js/app.js:187`: `` `Scroll ${i + 1} sealed` ``
