@@ -2,18 +2,18 @@
 
 ## Done
 - **STEP 1 — Settings & Level audit + clear bug fixes + Additions A–D**: Complete and verified.
-- **STEP 2 — Progress safety + Additions A & B + Correction**: Committed (`37828f2`) and updated:
-  - Fixed `resetProgress()` in `src/js/state.js` to clear ONLY progress (`xp`, `leaves`, `streak`, `completedLessons`, `dailyMinutesToday`, `dailyDate`, `lastLessonDate`) while keeping preferences (`theme`, `textSize`, `sound`, `level`, `lang`, `dailyGoal`, `onboarded`). Verified Import restores both preferences and progress.
-- **STEP 3 — Make units data-driven**:
-  - Created `src/data/units.json` (`id`, `order`, `file`, `audioPrefix`, `lockedByDefault`).
-  - Created `src/data/unit2-consonants.template.json` (schema only, empty arrays, English comments only, no Tamil).
-  - Refactored `src/js/lesson.js` (`romanToAudioSlug`, `getRecordedAudioUrls`, `loadUnitsManifest`, `loadUnitData`, data-driven `deriveLessonPairs`, async `unitFile` support in `mountLesson`) and `src/js/path.js` (`getNodeBadge` from data, `buildPathGeometry` scaling `.river` height + SVG `viewBox` + smooth S-curve trail dynamically for any lesson count while keeping `N=5` Unit 1 identical, async `unitFile` support in `renderPath`, `getNextLessonId` using passed `completedLessons`), and updated `src/js/app.js` to load via `units.json` with zero vowel-specific code left in `path.js` / `lesson.js`.
-  - Added `./src/data/units.json` to `PRECACHE_URLS` and bumped `CACHE_NAME` to `'nool-v15'` in `service-worker.js`.
-  - Verified dynamic path scaling across `N=1, 2, 3, 5, 7, 10` at `390×844` and `360×740` Light & Dark (`step3-dynamic-paths-3-7-10.pdf`): `0` overflows, `0` banner/peek overlaps, `>= 28px` tab-bar clearance when scrolled to bottom, `<= 0.41px` trail distance on dynamic counts, and identical `N=5` Unit 1 centres/trail.
-  - Created `tools/validate_data.py` (stdlib only) checking required fields, duplicate IDs/letters, audio names, and lengths; verified Unit 1 (`1 OK, 1 TEMPLATE, 0 FAIL`) and full Unit 1 walkthrough via `tools/verify_walkthrough.py` (`0` errors across Light/Dark `390×844` and `360×740`).
+- **STEP 2 — Progress safety + Additions A & B + Correction**: Committed (`37828f2`) + `resetProgress()` preference preservation committed (`08c2ca5`).
+- **STEP 3 — Make units data-driven**: Committed (`08c2ca5`), including dynamic path scaling (`buildPathGeometry`) verified across `N=1, 2, 3, 5, 7, 10`.
+- **STEP 4 — One regression suite**:
+  - Updated [test_all.py](file:///d:/Projects/Nool/tools/test_all.py) (Playwright mobile emulation `is_mobile=True, DPR=2`) testing Light & Dark at `390×844` and `360×740`:
+    - Discloses seeded initial state at top of output (`sound: false`, `level: "starter"`, `dailyGoal: 10`, `textSize: "medium"`).
+    - Adds `sound-on-audio-fallback` per run (`sound: true` isolated spy proving `.mp3` → `.wav` → `speechSynthesis` `ta-IN` fallback order).
+    - Expands `offline-reload` (`context.set_offline(True)`) to cover Profile reload, Learn path, and Lesson (with answer check), verifying mascot `naturalWidth > 0` and `document.fonts.check` for loaded fonts while offline.
+    - Prints per-run `RUN_SUMMARY | <tag> | 13/13 PASS` and computes `TOTAL` by counting `PASS | ` / `FAIL | ` output lines.
+  - Result: `TOTAL: 52/52 PASS, 0 FAIL` (`13/13` per run × 4 runs, `0` page errors, `0` unexpected console errors).
 
 ## Half Done
-- None (stopped cleanly at the end of STEP 3 awaiting `"continue"`).
+- None (stopped cleanly at the end of STEP 4 awaiting `"continue"`).
 
 ## Next Action
-- Wait for user `"continue"`, then execute **STEP 4 — One regression suite** (`tools/test_all.py` covering Light/Dark at `390×844` & `360×740`, Welcome → Level & Goal → Learn → full lesson with 1 wrong + 1 right → Lesson complete → Practice → Explore → Profile → theme switch → reload theme persistence → offline reload with `context.set_offline(True)`, printing PASS/FAIL + measured value per check and total).
+- Wait for user `"continue"`, then execute **STEP 5 — Accessibility pass without libraries** (Tab navigation + visible focus rings in both themes, Enter/Space on tiles and buttons, Escape closes lesson with confirm, sensible `aria-label` on icon-only buttons, `aria-live` on correct/not-yet feedback, `lang="ta"` on Tamil text and `lang="en"` on English text, alt text on mascot images / decorative ones `aria-hidden`, before/after evidence, `NEEDS_REVIEW.md` entries, and final summary).
