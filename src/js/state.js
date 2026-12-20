@@ -219,9 +219,10 @@ export function recordLessonCompletion({ lessonId, earnedXp }) {
   return { state: getState(), awardedXp, awardedLeaf, saved };
 }
 
-export function getNextLessonId(lessons) {
+export function getNextLessonId(lessons, completedLessons = currentState.completedLessons) {
+  const doneSet = new Set(completedLessons);
   for (const lesson of lessons) {
-    if (!currentState.completedLessons.includes(lesson.id)) {
+    if (!doneSet.has(lesson.id)) {
       return lesson.id;
     }
   }
@@ -350,7 +351,16 @@ export function importProgressState(validatedState) {
 }
 
 export function resetProgress() {
-  currentState = normalizeState(null);
+  currentState = normalizeState({
+    ...currentState,
+    xp: 0,
+    leaves: 0,
+    streak: 0,
+    completedLessons: [],
+    dailyMinutesToday: 0,
+    dailyDate: null,
+    lastLessonDate: null,
+  });
   const saved = saveState();
   return { ok: saved, state: getState() };
 }

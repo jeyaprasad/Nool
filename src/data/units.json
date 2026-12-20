@@ -1,0 +1,19 @@
+{
+  "units": [
+    {
+      "id": 1,
+      "order": 1,
+      "file": "src/data/unit1-vowels.json",
+      "audioPrefix": "vowel-",
+      "lockedByDefault": false
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "file": "src/data/unit2-consonants.template.json",
+      "audioPrefix": "cons-",
+      "lockedByDefault": true,
+      "template": true
+    }
+  ]
+}

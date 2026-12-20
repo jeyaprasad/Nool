@@ -14,7 +14,7 @@ import {
   STORAGE_SAVE_WARNING,
 } from './state.js';
 import { renderPath } from './path.js';
-import { mountLesson, speakTamilLetter } from './lesson.js';
+import { mountLesson, speakTamilLetter, loadUnitsManifest, loadUnitData } from './lesson.js';
 
 const TAB_SCREENS = new Set(['path', 'practice', 'explore', 'profile']);
 const VALID_HASH_SCREENS = new Set(['welcome', 'level-goal', 'path', 'practice', 'explore', 'profile']);
@@ -25,6 +25,8 @@ const LEVEL_LABELS = {
   scholar: { en: 'Scholar', setting: 'Scholar' },
 };
 
+let unitsManifest = [];
+let activeUnitEntry = null;
 let unitData = null;
 let lastTabScreen = 'path';
 let lastLessonSummary = null;
@@ -199,7 +201,7 @@ function bindExploreScreen(root) {
         } else {
           statusEl.textContent = `${item.letter} (${item.roman}) · ${result.reason}`;
         }
-      });
+      }, unitData);
     });
 
     grid.appendChild(card);
@@ -498,10 +500,11 @@ function mountTemplate(screenName, afterMount) {
 }
 
 function startLessonScreen({ lessonId, customLetters = null, isPractice = false }) {
-  if (!unitData) return;
+  if (!unitData && !activeUnitEntry?.file) return;
   mountTemplate('lesson', (app) => {
     mountLesson(app, {
       unitData,
+      unitFile: activeUnitEntry,
       lessonId,
       customLetters,
       state: getState(),
@@ -535,6 +538,7 @@ function renderScreen(screenName) {
       mountTemplate('path', (app) => {
         renderPath(app, {
           unitData,
+          unitFile: activeUnitEntry,
           state: getState(),
           onStartLesson: (lessonId) => startLessonScreen({ lessonId }),
         });
@@ -605,10 +609,13 @@ async function init() {
   applyDocumentPreferences(getState());
 
   try {
-    const res = await fetch('./src/data/unit1-vowels.json');
-    unitData = await res.json();
+    unitsManifest = await loadUnitsManifest('./src/data/units.json');
+    activeUnitEntry = unitsManifest.find((u) => !u.lockedByDefault && u.file) ?? unitsManifest[0] ?? null;
+    if (activeUnitEntry) {
+      unitData = await loadUnitData(activeUnitEntry);
+    }
   } catch {
-    unitData = { unit: 1, title: { ta: 'உயிர் எழுத்துகள்', en: 'Vowels' }, letters: [], lessons: [] };
+    unitData = { unit: 1, title: { ta: '', en: '' }, letters: [], lessons: [] };
   }
 
   document.getElementById('theme-corner-toggle')?.addEventListener('click', () => {

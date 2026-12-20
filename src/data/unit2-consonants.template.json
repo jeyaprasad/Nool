@@ -1,0 +1,20 @@
+{
+  "_comment": "Schema template for Unit 2+ data files. Keep arrays empty until reviewed unit content is ready.",
+  "_schema": {
+    "unit": "Positive integer unit number matching units.json id/order",
+    "title": "Object with 'ta' (Tamil title) and 'en' (English title)",
+    "audioPrefix": "ASCII audio filename prefix under public/audio/ (e.g. 'cons-')",
+    "allowedLengths": "Array of valid category/length strings for letters in this unit (e.g. hard, soft, medial, or short, long)",
+    "letters": "Array of { letter, roman, length, audio? (optional ASCII stem without extension) }",
+    "lessons": "Array of { id, letters? } or { id, type: 'pairs' | 'short-vs-long' | 'review', pairs?: [[a, b]], count?: number }"
+  },
+  "unit": 2,
+  "title": {
+    "ta": "",
+    "en": "Consonants (template)"
+  },
+  "audioPrefix": "cons-",
+  "allowedLengths": [],
+  "letters": [],
+  "lessons": []
+}

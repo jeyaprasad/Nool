@@ -1,20 +1,5 @@
 // Nool — lesson flow (prompt, audio, answer check, retry-later queue, XP).
 
-const ROMAN_AUDIO_NAMES = {
-  a: 'a',
-  'ā': 'aa',
-  i: 'i',
-  'ī': 'ii',
-  u: 'u',
-  'ū': 'uu',
-  e: 'e',
-  'ē': 'ee',
-  ai: 'ai',
-  o: 'o',
-  'ō': 'oo',
-  au: 'au',
-};
-
 let activeAudio = null;
 let playbackToken = 0;
 
@@ -26,17 +11,66 @@ function stopRecordedAudio() {
   }
 }
 
-export function getRecordedAudioUrls(roman) {
-  const asciiName = ROMAN_AUDIO_NAMES[roman];
-  if (!asciiName) return [];
-  return [
-    `./public/audio/vowel-${asciiName}.mp3`,
-    `./public/audio/vowel-${asciiName}.wav`,
-  ];
+export function romanToAudioSlug(roman) {
+  if (typeof roman !== 'string') return '';
+  return roman
+    .normalize('NFD')
+    .replace(/([aeiouAEIOU])\u0304/g, '$1$1')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '');
 }
 
-export function getRecordedAudioUrl(roman) {
-  return getRecordedAudioUrls(roman)[0] ?? null;
+export function getRecordedAudioUrls(letterOrRoman, unitData = null) {
+  const explicitAudio =
+    letterOrRoman && typeof letterOrRoman === 'object' ? letterOrRoman.audio : null;
+  if (typeof explicitAudio === 'string' && explicitAudio.trim()) {
+    const clean = explicitAudio.trim();
+    if (clean.endsWith('.mp3') || clean.endsWith('.wav')) {
+      return [`./public/audio/${clean}`];
+    }
+    return [`./public/audio/${clean}.mp3`, `./public/audio/${clean}.wav`];
+  }
+
+  const roman = typeof letterOrRoman === 'string' ? letterOrRoman : letterOrRoman?.roman;
+  const slug = romanToAudioSlug(roman);
+  if (!slug) return [];
+
+  const prefix =
+    typeof unitData?.audioPrefix === 'string'
+      ? unitData.audioPrefix
+      : unitData?.unit
+        ? `unit${unitData.unit}-`
+        : '';
+  const stem = `${prefix}${slug}`;
+  return [`./public/audio/${stem}.mp3`, `./public/audio/${stem}.wav`];
+}
+
+export function getRecordedAudioUrl(letterOrRoman, unitData = null) {
+  return getRecordedAudioUrls(letterOrRoman, unitData)[0] ?? null;
+}
+
+export async function loadUnitsManifest(url = './src/data/units.json') {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load units manifest (${res.status})`);
+  const data = await res.json();
+  const units = Array.isArray(data?.units) ? [...data.units] : [];
+  units.sort((a, b) => (a.order ?? a.id ?? 0) - (b.order ?? b.id ?? 0));
+  return units;
+}
+
+export async function loadUnitData(fileOrEntry) {
+  const isEntry = fileOrEntry && typeof fileOrEntry === 'object';
+  const filePath = isEntry ? fileOrEntry.file : fileOrEntry;
+  if (!filePath) throw new Error('Missing unit data file path');
+  const normalizedPath = filePath.startsWith('./') || filePath.startsWith('/') ? filePath : `./${filePath}`;
+  const res = await fetch(normalizedPath);
+  if (!res.ok) throw new Error(`Failed to load unit data (${res.status})`);
+  const unitData = await res.json();
+  if (isEntry && typeof fileOrEntry.audioPrefix === 'string' && !unitData.audioPrefix) {
+    unitData.audioPrefix = fileOrEntry.audioPrefix;
+  }
+  return unitData;
 }
 
 function shuffle(items) {
@@ -65,6 +99,20 @@ function buildQuestionChoices(target, pool, allLetters) {
   return shuffle([...choiceMap.values()]);
 }
 
+function deriveLessonPairs(lesson, allLetters) {
+  if (Array.isArray(lesson?.pairs) && lesson.pairs.length > 0) {
+    return lesson.pairs;
+  }
+  const pairs = [];
+  for (let i = 0; i < allLetters.length - 1; i += 1) {
+    if (allLetters[i]?.length === 'short' && allLetters[i + 1]?.length === 'long') {
+      pairs.push([allLetters[i].letter, allLetters[i + 1].letter]);
+      i += 1;
+    }
+  }
+  return pairs;
+}
+
 function buildQuestions(unitData, lessonId, customLetters) {
   const allLetters = unitData.letters;
   const byGlyph = new Map(allLetters.map((item) => [item.letter, item]));
@@ -89,17 +137,11 @@ function buildQuestions(unitData, lessonId, customLetters) {
     }));
   }
 
-  if (lesson?.type === 'short-vs-long') {
-    const pairs = [
-      ['அ', 'ஆ'],
-      ['இ', 'ஈ'],
-      ['உ', 'ஊ'],
-      ['எ', 'ஏ'],
-      ['ஒ', 'ஓ'],
-    ];
-    return shuffle(pairs).map(([shortGlyph, longGlyph]) => {
-      const targetGlyph = Math.random() < 0.5 ? shortGlyph : longGlyph;
-      const partnerGlyph = targetGlyph === shortGlyph ? longGlyph : shortGlyph;
+  if (lesson?.type === 'short-vs-long' || lesson?.type === 'pairs') {
+    const pairs = deriveLessonPairs(lesson, allLetters);
+    return shuffle(pairs).map(([firstGlyph, secondGlyph]) => {
+      const targetGlyph = Math.random() < 0.5 ? firstGlyph : secondGlyph;
+      const partnerGlyph = targetGlyph === firstGlyph ? secondGlyph : firstGlyph;
       const target = byGlyph.get(targetGlyph);
       const partner = byGlyph.get(partnerGlyph);
       const pool = [partner, ...allLetters.filter((l) => l.letter !== targetGlyph && l.letter !== partnerGlyph)];
@@ -111,7 +153,8 @@ function buildQuestions(unitData, lessonId, customLetters) {
     });
   }
 
-  const reviewTargets = shuffle(allLetters).slice(0, 6);
+  const reviewCount = Math.min(allLetters.length, Math.max(1, Number(lesson?.count) || 6));
+  const reviewTargets = shuffle(allLetters).slice(0, reviewCount);
   return reviewTargets.map((target) => ({
     target,
     choices: buildQuestionChoices(target, allLetters, allLetters),
@@ -193,7 +236,7 @@ function tryPlayAudioCandidates(urls, index, token, letterObj, onUpdate) {
   }
 }
 
-export function speakTamilLetter(letterObj, soundEnabled, onUpdate) {
+export function speakTamilLetter(letterObj, soundEnabled, onUpdate, unitData = null) {
   playbackToken += 1;
   const token = playbackToken;
   stopRecordedAudio();
@@ -205,7 +248,7 @@ export function speakTamilLetter(letterObj, soundEnabled, onUpdate) {
     return result;
   }
 
-  const audioUrls = getRecordedAudioUrls(letterObj.roman);
+  const audioUrls = getRecordedAudioUrls(letterObj, unitData);
   if (audioUrls.length === 0) {
     const fallback = speakWithBrowserVoice(letterObj);
     onUpdate?.(fallback);
@@ -216,8 +259,10 @@ export function speakTamilLetter(letterObj, soundEnabled, onUpdate) {
   return { played: false, source: 'pending', reason: '' };
 }
 
-export function mountLesson(root, { unitData, lessonId, customLetters, state, onComplete, onClose }) {
-  const queue = buildQuestions(unitData, lessonId, customLetters);
+export async function mountLesson(root, { unitData, unitFile = null, lessonId, customLetters, state, onComplete, onClose }) {
+  const resolvedUnit = unitData ?? (unitFile ? await loadUnitData(unitFile) : null);
+  if (!resolvedUnit) return;
+  const queue = buildQuestions(resolvedUnit, lessonId, customLetters);
   const totalInitial = queue.length;
   const missedLetters = new Set();
 
@@ -270,7 +315,7 @@ export function mountLesson(root, { unitData, lessonId, customLetters, state, on
     const initial = speakTamilLetter(question.target, state.sound, (resolved) => {
       if (queue[currentIndex] !== question) return;
       updateAudioHint(question, resolved);
-    });
+    }, resolvedUnit);
     updateAudioHint(question, initial);
   }
 

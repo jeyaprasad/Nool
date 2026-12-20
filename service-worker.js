@@ -2,7 +2,7 @@
 // Strategy: stale-while-revalidate for HTML/CSS/JS/JSON; cache-first for fonts/icons/mascot/audio; never caches design/.
 
 // Bump CACHE_NAME whenever precached asset URLs change, you need to force-evict old caches, or break cache format.
-const CACHE_NAME = 'nool-v12';
+const CACHE_NAME = 'nool-v15';
 
 const PRECACHE_URLS = [
   './index.html',
@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
   './src/css/components.css',
   './src/css/tokens.css',
   './src/data/unit1-vowels.json',
+  './src/data/units.json',
   './src/js/app.js',
   './src/js/lesson.js',
   './src/js/path.js',
