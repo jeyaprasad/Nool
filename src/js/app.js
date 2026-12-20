@@ -316,7 +316,7 @@ function bindLessonCompleteScreen(root, summary) {
   const finishBtn = root.querySelector('[data-action="finish-complete"]');
 
   if (streakEl) streakEl.textContent = `நாள் ${state.streak}`;
-  animateCountUp(leafEl, 1);
+  animateCountUp(leafEl, summary.awardedLeaf ?? 0);
   animateCountUp(xpEl, summary.earnedXp, '+');
 
   if (retryBtn) {
@@ -365,12 +365,15 @@ function startLessonScreen({ lessonId, customLetters = null, isPractice = false 
       state: getState(),
       onClose: () => navigate(lastTabScreen),
       onComplete: ({ earnedXp, missedLetters }) => {
-        if (!isPractice && typeof lessonId === 'number') {
-          recordLessonCompletion({ lessonId, earnedXp });
-        } else {
-          recordLessonCompletion({ lessonId: null, earnedXp });
-        }
-        lastLessonSummary = { lessonId, earnedXp, missedLetters };
+        const result = !isPractice && typeof lessonId === 'number'
+          ? recordLessonCompletion({ lessonId, earnedXp })
+          : recordLessonCompletion({ lessonId: null, earnedXp });
+        lastLessonSummary = {
+          lessonId,
+          earnedXp: result.awardedXp,
+          awardedLeaf: result.awardedLeaf,
+          missedLetters,
+        };
         renderScreen('lesson-complete');
       },
     });
@@ -405,7 +408,7 @@ function renderScreen(screenName) {
       break;
     case 'lesson-complete':
       mountTemplate('lesson-complete', (app) => {
-        bindLessonCompleteScreen(app, lastLessonSummary ?? { lessonId: 1, earnedXp: 40, missedLetters: [] });
+        bindLessonCompleteScreen(app, lastLessonSummary ?? { lessonId: 1, earnedXp: 40, awardedLeaf: 1, missedLetters: [] });
       });
       break;
     default:
@@ -448,8 +451,14 @@ function registerServiceWorker() {
   }
 }
 
+function syncTabVisibility() {
+  document.documentElement.classList.toggle('is-tab-hidden', document.hidden);
+}
+
 async function init() {
   registerServiceWorker();
+  syncTabVisibility();
+  document.addEventListener('visibilitychange', syncTabVisibility);
   applyDocumentPreferences(getState());
 
   try {

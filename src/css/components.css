@@ -535,6 +535,16 @@
   animation: mascot-pop 260ms ease-out forwards;
 }
 
+.feedback-mascot-img--cheer {
+  transform-origin: 50% 90%;
+  animation: mascot-cheer-bounce 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.feedback-mascot-img--think {
+  transform-origin: 50% 85%;
+  animation: mascot-think-tilt 700ms ease-out forwards;
+}
+
 @keyframes mascot-pop {
   0% {
     opacity: 0;
@@ -547,6 +557,56 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascot-cheer-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.06);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.98);
+  }
+  86% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascot-think-tilt {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) rotate(0deg) scale(0.94);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(-2px) rotate(-10deg) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0) rotate(4deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
   }
 }
 
@@ -645,6 +705,47 @@
   .setting-row {
     min-height: 48px;
     padding: 6px 4px;
+  }
+}
+
+body.text-large .option-card {
+  gap: 12px;
+  padding: 8px 14px;
+  min-height: 58px;
+}
+
+body.text-large .option-card-title {
+  line-height: 1.38;
+}
+
+body.text-large .option-card-sub {
+  line-height: 1.32;
+}
+
+body.text-large .goal-chip {
+  min-height: 52px;
+  padding: 6px;
+}
+
+body.text-large .lesson-tile {
+  min-height: 92px;
+  padding: 8px 10px;
+  gap: 6px;
+}
+
+body.text-large .lesson-feedback {
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  gap: 8px;
+}
+
+@media (max-height: 759px) {
+  body.text-large .lesson-tile {
+    min-height: 86px;
+    padding: 6px 10px;
+  }
+
+  body.text-large .lesson-tile-letter {
+    font-size: 44px;
   }
 }
 
@@ -831,7 +932,7 @@
   align-items: center;
   justify-content: center;
   min-height: 104px;
-  padding: 12px 8px;
+  padding: 10px 4px;
   border-radius: var(--radius-card-lg);
   border: 1.5px solid var(--surface-border);
   box-shadow: var(--card-shadow);
@@ -873,6 +974,11 @@
 .vowel-card-meta {
   font-size: var(--size-en-secondary-min);
   color: var(--tile-roman-pos);
+  white-space: nowrap;
+}
+
+body.text-large .vowel-card-meta {
+  font-size: 14px;
 }
 
 /* Floating glass bottom tab bar (mobile) & left rail (1024px+) */
@@ -1031,7 +1137,9 @@ button:focus-visible {
   .path-node.is-entering,
   .path-node.is-current::after,
   .lesson-feedback,
-  .feedback-mascot-img {
+  .feedback-mascot-img,
+  .feedback-mascot-img--cheer,
+  .feedback-mascot-img--think {
     animation: none;
     opacity: 1;
   }

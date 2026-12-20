@@ -101,7 +101,84 @@ body::after {
 }
 
 body.text-large {
-  font-size: 112%;
+  --size-page-title: 30px;
+  --size-body-max: 22px;
+  --size-body-min: 20px;
+  --size-en-secondary-max: 20px;
+  --size-en-secondary-min: 17px;
+  --size-tab-label: 15px;
+  font-size: var(--size-body-min);
+}
+
+body.text-large .profile-name {
+  font-size: 29px;
+}
+
+body.text-large .stat-card-label {
+  font-size: 17px;
+}
+
+body.text-large .page-subtitle,
+body.text-large .lesson-tile-roman {
+  font-size: 18px;
+}
+
+body.text-large .level-screen {
+  padding-top: 6px;
+}
+
+body.text-large .level-intro {
+  margin: 4px 0 8px;
+}
+
+body.text-large .mascot-slot--level,
+body.text-large .mascot-img--level {
+  width: 44px;
+  height: 62px;
+}
+
+body.text-large .section-heading {
+  margin: 10px 0 2px;
+}
+
+body.text-large .section-subheading {
+  margin-bottom: 6px;
+}
+
+body.text-large .level-options {
+  gap: 8px;
+}
+
+body.text-large .goal-options {
+  padding-bottom: 24px;
+}
+
+body.text-large .screen-footer-cta {
+  padding-top: 10px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+body.text-large .lesson-prompt {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+body.text-large .lesson-audio-wrap {
+  margin: 6px 0;
+}
+
+body.text-large .lesson-audio-label {
+  margin-top: 4px;
+}
+
+body.text-large .lesson-grid-wrap {
+  padding: 4px 0;
+}
+
+body.text-large .lesson-screen.has-feedback .lesson-grid-wrap {
+  justify-content: flex-start;
+  padding-top: 4px;
 }
 
 a {
@@ -175,6 +252,9 @@ a {
   width: 200px;
   height: 281px;
   object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: mascot-welcome-bob 3.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (max-height: 759px) {
@@ -194,6 +274,9 @@ a {
   width: 56px;
   height: 79px;
   object-fit: contain;
+  transform-origin: 50% 90%;
+  animation: mascot-idle-bob 3.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (max-height: 759px) {
@@ -222,6 +305,9 @@ a {
   width: 164px;
   height: 222px;
   object-fit: contain;
+  transform-origin: 50% 92%;
+  animation: mascot-leaf-sway 3.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (max-height: 759px) {
@@ -557,12 +643,15 @@ a {
 .mascot-peek-img {
   position: absolute;
   right: 10px;
-  bottom: calc(100% - 2px);
+  bottom: calc(100% - 4px);
   width: 96px;
   height: 89px;
   object-fit: contain;
   z-index: 1;
   pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: mascot-idle-bob 3.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 .unit-banner--locked {
@@ -1050,7 +1139,47 @@ a {
   }
 }
 
+@keyframes mascot-welcome-bob {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) scale(0.99, 1.02) rotate(0.8deg);
+  }
+}
+
+@keyframes mascot-idle-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes mascot-leaf-sway {
+  0%, 100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(-3px);
+  }
+}
+
+html.is-tab-hidden *,
+html.is-tab-hidden *::before,
+html.is-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mascot-img--welcome,
+  .mascot-img--level,
+  .mascot-img--complete,
+  .mascot-peek-img {
+    animation: none;
+  }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

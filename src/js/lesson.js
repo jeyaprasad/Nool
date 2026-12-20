@@ -26,9 +26,17 @@ function stopRecordedAudio() {
   }
 }
 
-export function getRecordedAudioUrl(roman) {
+export function getRecordedAudioUrls(roman) {
   const asciiName = ROMAN_AUDIO_NAMES[roman];
-  return asciiName ? `./public/audio/vowel-${asciiName}.mp3` : null;
+  if (!asciiName) return [];
+  return [
+    `./public/audio/vowel-${asciiName}.mp3`,
+    `./public/audio/vowel-${asciiName}.wav`,
+  ];
+}
+
+export function getRecordedAudioUrl(roman) {
+  return getRecordedAudioUrls(roman)[0] ?? null;
 }
 
 function shuffle(items) {
@@ -139,6 +147,52 @@ function speakWithBrowserVoice(letterObj) {
   }
 }
 
+function tryPlayAudioCandidates(urls, index, token, letterObj, onUpdate) {
+  if (token !== playbackToken) return;
+  if (index >= urls.length) {
+    stopRecordedAudio();
+    const fallback = speakWithBrowserVoice(letterObj);
+    onUpdate?.(fallback);
+    return;
+  }
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+  activeAudio = audio;
+  let settled = false;
+
+  const handleFail = () => {
+    if (settled || token !== playbackToken) return;
+    settled = true;
+    stopRecordedAudio();
+    tryPlayAudioCandidates(urls, index + 1, token, letterObj, onUpdate);
+  };
+
+  const url = urls[index];
+  audio.addEventListener('error', handleFail, { once: true });
+  audio.src = url;
+
+  try {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          if (settled || token !== playbackToken) return;
+          settled = true;
+          const format = url.endsWith('.wav') ? 'wav' : 'mp3';
+          onUpdate?.({ played: true, source: 'recording', format, url, reason: '' });
+        })
+        .catch(handleFail);
+    } else {
+      settled = true;
+      const format = url.endsWith('.wav') ? 'wav' : 'mp3';
+      onUpdate?.({ played: true, source: 'recording', format, url, reason: '' });
+    }
+  } catch {
+    handleFail();
+  }
+}
+
 export function speakTamilLetter(letterObj, soundEnabled, onUpdate) {
   playbackToken += 1;
   const token = playbackToken;
@@ -151,47 +205,14 @@ export function speakTamilLetter(letterObj, soundEnabled, onUpdate) {
     return result;
   }
 
-  const audioUrl = getRecordedAudioUrl(letterObj.roman);
-  if (!audioUrl) {
+  const audioUrls = getRecordedAudioUrls(letterObj.roman);
+  if (audioUrls.length === 0) {
     const fallback = speakWithBrowserVoice(letterObj);
     onUpdate?.(fallback);
     return fallback;
   }
 
-  const audio = new Audio();
-  audio.preload = 'auto';
-  activeAudio = audio;
-  let settled = false;
-
-  const fallbackToVoice = () => {
-    if (settled || token !== playbackToken) return;
-    settled = true;
-    stopRecordedAudio();
-    const fallback = speakWithBrowserVoice(letterObj);
-    onUpdate?.(fallback);
-  };
-
-  audio.addEventListener('error', fallbackToVoice, { once: true });
-  audio.src = audioUrl;
-
-  try {
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          if (settled || token !== playbackToken) return;
-          settled = true;
-          onUpdate?.({ played: true, source: 'recording', reason: '' });
-        })
-        .catch(fallbackToVoice);
-    } else {
-      settled = true;
-      onUpdate?.({ played: true, source: 'recording', reason: '' });
-    }
-  } catch {
-    fallbackToVoice();
-  }
-
+  tryPlayAudioCandidates(audioUrls, 0, token, letterObj, onUpdate);
   return { played: false, source: 'pending', reason: '' };
 }
 
@@ -362,7 +383,9 @@ export function mountLesson(root, { unitData, lessonId, customLetters, state, on
 
     if (feedbackMascotEl) {
       const img = document.createElement('img');
-      img.className = 'feedback-mascot-img';
+      img.className = isCorrect
+        ? 'feedback-mascot-img feedback-mascot-img--cheer'
+        : 'feedback-mascot-img feedback-mascot-img--think';
       img.src = isCorrect ? 'public/mascot/monkey-cheer.webp' : 'public/mascot/monkey-think.webp';
       img.width = isCorrect ? 57 : 51;
       img.height = 72;

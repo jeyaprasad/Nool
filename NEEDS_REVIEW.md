@@ -26,6 +26,7 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `index.html:342`: `"Dark"` (Theme selector chip placeholder)
 
 ### `src/js/app.js`
+- [ ] `src/js/app.js:12-14` & `index.html:330`: Mixed-language level setting value — `"தொடக்கம்"` (Tamil, for Starter) vs `"Reader"` and `"Scholar"` (English) in `LEVEL_LABELS` (`setting`). Needs consistent Tamil labels from a native speaker.
 - [ ] `src/js/app.js:13`: `"Reader"` (Profile `நிலை` setting value when Reader is selected)
 - [ ] `src/js/app.js:14`: `"Scholar"` (Profile `நிலை` setting value when Scholar is selected)
 - [ ] `src/js/app.js:144`: `` `${item.roman} · ${item.length === 'short' ? 'குறில்' : 'நெடில்'}` `` (Explore vowel card meta label format)

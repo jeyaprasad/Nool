@@ -53,6 +53,11 @@ function normalizeState(raw) {
     : [];
 
   const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  if (merged.lastLessonDate && merged.lastLessonDate !== today && merged.lastLessonDate !== yesterday) {
+    merged.streak = 0;
+  }
+
   if (merged.dailyDate !== today) {
     merged.dailyDate = today;
     merged.dailyMinutesToday = 0;
@@ -67,7 +72,12 @@ let currentState = loadState();
 export function loadState() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return normalizeState(saved ? JSON.parse(saved) : null);
+    const parsed = saved ? JSON.parse(saved) : null;
+    const normalized = normalizeState(parsed);
+    if (parsed && (parsed.dailyDate !== normalized.dailyDate || parsed.streak !== normalized.streak)) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    }
+    return normalized;
   } catch {
     return normalizeState(null);
   }
@@ -75,7 +85,13 @@ export function loadState() {
 
 export function getState() {
   const today = getTodayKey();
-  if (currentState.dailyDate !== today) {
+  const yesterday = getYesterdayKey();
+  const missedStreak =
+    currentState.streak > 0 &&
+    Boolean(currentState.lastLessonDate) &&
+    currentState.lastLessonDate !== today &&
+    currentState.lastLessonDate !== yesterday;
+  if (currentState.dailyDate !== today || missedStreak) {
     currentState = normalizeState(currentState);
     saveState();
   }
@@ -106,9 +122,15 @@ export function recordLessonCompletion({ lessonId, earnedXp }) {
   }
 
   const completed = new Set(currentState.completedLessons);
-  if (Number.isFinite(lessonId)) {
+  const hasLessonId = Number.isFinite(lessonId);
+  const isFirstCompletion = hasLessonId && !completed.has(lessonId);
+  if (hasLessonId) {
     completed.add(lessonId);
   }
+
+  const rawXp = Math.max(0, Number(earnedXp) || 0);
+  const awardedLeaf = isFirstCompletion ? 1 : 0;
+  const awardedXp = isFirstCompletion ? rawXp : Math.floor(rawXp / 2);
 
   const prevDaily = currentState.dailyDate === today ? currentState.dailyMinutesToday : 0;
 
@@ -116,14 +138,14 @@ export function recordLessonCompletion({ lessonId, earnedXp }) {
     ...currentState,
     streak: nextStreak,
     lastLessonDate: today,
-    leaves: currentState.leaves + 1,
-    xp: currentState.xp + Math.max(0, Number(earnedXp) || 0),
+    leaves: currentState.leaves + awardedLeaf,
+    xp: currentState.xp + awardedXp,
     dailyDate: today,
     dailyMinutesToday: prevDaily + 2,
     completedLessons: [...completed].sort((a, b) => a - b),
   });
   saveState();
-  return getState();
+  return { state: getState(), awardedXp, awardedLeaf };
 }
 
 export function getNextLessonId(lessons) {

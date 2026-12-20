@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nool vowel recorder</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;background:#FFF6E5;color:#2A1B5E}
+h1{font-size:22px;margin:0 0 6px}p{margin:6px 0;line-height:1.45}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid #cfc7e6;border-radius:12px;padding:10px;margin:8px 0}
+.row b{font-size:18px}.row small{display:block;color:#5B5690}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #905700;background:#FFD36E;color:#2C1E00;font-weight:700;cursor:pointer}
+button.sec{background:#fff;border-color:#8A7FB5;color:#2A1B5E}button:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.st{font-size:14px;color:#5B5690}.ok{color:#0B6B4A;font-weight:700}.warn{color:#8A3B1F;font-weight:700}
+</style></head><body>
+<h1>Nool vowel recorder</h1>
+<p>Quiet room, phone or laptop mic about a hand's width away. Click <b>Record</b>, say the vowel sound once (not the letter's name), then click <b>Stop</b>. Silence is trimmed and volume is evened out automatically. Listen, then <b>Save</b>. Put the saved files in <code>public/audio/</code>.</p>
+<p class="st" id="mic">Microphone: not started yet.</p>
+<div id="rows"></div>
+<p><button class="sec" id="all" disabled>Save all kept recordings</button></p>
+<script>
+const NAMES=[["a","short"],["aa","long"],["i","short"],["ii","long"],["u","short"],["uu","long"],["e","short"],["ee","long"],["ai","diphthong"],["o","short"],["oo","long"],["au","diphthong"]];
+const RATE=22050,MAXS=2.0;let stream=null,ctx=null;const kept={};
+function $(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+async function getStream(){if(stream)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});document.getElementById('mic').textContent='Microphone: ready.';return stream}
+function wav(f32){const n=f32.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);w(20,1,true);v.setUint16(22,1,true);v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,f32[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true)}return new Blob([b],{type:'audio/wav'})}
+async function process(blob){ctx=ctx||new AudioContext();const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
+const len=Math.ceil(buf.duration*RATE),off=new OfflineAudioContext(1,len,RATE),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+const d=(await off.startRendering()).getChannelData(0);let peak=0;for(const x of d)peak=Math.max(peak,Math.abs(x));
+if(peak<0.02)return {err:'Too quiet or empty. Move closer and try again.'};
+const th=peak*0.08,pad=Math.round(RATE*0.04);let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;
+a=Math.max(0,a-pad);z=Math.min(d.length-1,z+pad);let out=d.slice(a,z+1);
+let mx=0;for(let i=0;i<out.length;i++){const q=Math.abs(out[i]);if(q>mx)mx=q}const g=0.89/(mx||1);
+const fade=Math.round(RATE*0.01);const o2=new Float32Array(out.length);for(let i=0;i<out.length;i++){let s=out[i]*g;if(i<fade)s*=i/fade;if(out.length-1-i<fade)s*=(out.length-1-i)/fade;o2[i]=s}
+return {pcm:o2,dur:o2.length/RATE,peak}}
+function dl(name,blob){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='vowel-'+name+'.wav';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+for(const [name,len] of NAMES){
+ const r=$('div','row'),lab=$('div',null,`<b>${name}</b><small>${len}</small>`),mid=$('div'),st=$('div','st','Not recorded yet.'),au=$('audio');au.controls=true;au.style.display='none';au.style.width='100%';mid.append(st,au);
+ const btns=$('div','btns'),rec=$('button',null,'Record'),sv=$('button','sec','Save');sv.disabled=true;btns.append(rec,sv);r.append(lab,mid,btns);document.getElementById('rows').append(r);
+ let mr=null,chunks=[],tm=null;
+ rec.onclick=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const s=await getStream();chunks=[];mr=new MediaRecorder(s);
+   mr.ondataavailable=e=>chunks.push(e.data);
+   mr.onstop=async()=>{clearTimeout(tm);rec.textContent='Record';st.textContent='Processing…';
+    const res=await process(new Blob(chunks));
+    if(res.err){st.innerHTML='<span class="warn">'+res.err+'</span>';return}
+    const b=wav(res.pcm);kept[name]=b;au.src=URL.createObjectURL(b);au.style.display='block';sv.disabled=false;document.getElementById('all').disabled=false;
+    const kb=(b.size/1024).toFixed(0);st.innerHTML=`<span class="${res.dur>MAXS?'warn':'ok'}">${res.dur.toFixed(2)} s, ${kb} KB</span>${res.dur>MAXS?' — longer than 2 s, try again with less tail':''}`};
+   mr.start();rec.textContent='Stop';st.textContent='Recording… say the sound once, then click Stop.';tm=setTimeout(()=>{if(mr.state==='recording')mr.stop()},6000)
+  }catch(e){st.innerHTML='<span class="warn">Microphone blocked or unavailable: '+e.message+'</span>'}};
+ sv.onclick=()=>dl(name,kept[name]);
+}
+document.getElementById('all').onclick=async()=>{for(const n of Object.keys(kept)){dl(n,kept[n]);await new Promise(r=>setTimeout(r,400))}};
+window.__test={process,wav};
+</script></body></html>
