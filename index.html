@@ -271,6 +271,8 @@
             <div class="stat-card-label">புள்ளிகள்</div>
           </div>
         </div>
+
+        <div class="en progress-status complete-storage-warning is-err" data-complete-storage-warning role="status" aria-live="polite" hidden></div>
       </div>
 
       <div class="complete-actions">
@@ -345,7 +347,28 @@
             <button type="button" class="theme-chip" data-theme-choice="dark" aria-pressed="false">Dark</button>
           </div>
         </div>
+        <button type="button" class="setting-row setting-row--en" data-action="export-progress">
+          <span>Export progress</span>
+          <span class="setting-value">nool-progress.json</span>
+        </button>
+        <button type="button" class="setting-row setting-row--en" data-action="import-progress">
+          <span>Import progress</span>
+          <span class="setting-value">JSON</span>
+        </button>
+        <button type="button" class="setting-row setting-row--en setting-row--danger" data-action="reset-progress">
+          <span>Reset progress</span>
+          <span class="setting-value">Reset</span>
+        </button>
       </div>
+      <input type="file" accept=".json,application/json" data-import-input hidden>
+      <div class="progress-confirm" data-progress-confirm hidden>
+        <p class="en progress-confirm-text" data-progress-confirm-text></p>
+        <div class="progress-confirm-actions">
+          <button type="button" class="btn pri btn-en" data-progress-confirm-yes>Confirm</button>
+          <button type="button" class="btn sec btn-en" data-progress-confirm-no>Cancel</button>
+        </div>
+      </div>
+      <div class="en progress-status" data-progress-status role="status" aria-live="polite"></div>
     </section>
   </template>
 

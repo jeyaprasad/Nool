@@ -1,7 +1,18 @@
 // Nool — app entry / router (screens: welcome, level-goal, path, practice, explore, lesson, lesson-complete, profile).
 
 import { transitionToScreen } from './transitions.js';
-import { getState, updateState, recordLessonCompletion } from './state.js';
+import {
+  getState,
+  updateState,
+  recordLessonCompletion,
+  exportProgressPayload,
+  validateImportedProgress,
+  importProgressState,
+  resetProgress,
+  didLastSaveFail,
+  MAX_IMPORT_BYTES,
+  STORAGE_SAVE_WARNING,
+} from './state.js';
 import { renderPath } from './path.js';
 import { mountLesson, speakTamilLetter } from './lesson.js';
 
@@ -249,10 +260,33 @@ function bindProfileScreen(root) {
 
   renderValues(getState());
 
+  const exportBtn = root.querySelector('[data-action="export-progress"]');
+  const importBtn = root.querySelector('[data-action="import-progress"]');
+  const resetBtn = root.querySelector('[data-action="reset-progress"]');
+  const importInput = root.querySelector('[data-import-input]');
+  const confirmBox = root.querySelector('[data-progress-confirm]');
+  const confirmText = root.querySelector('[data-progress-confirm-text]');
+  const confirmYes = root.querySelector('[data-progress-confirm-yes]');
+  const confirmNo = root.querySelector('[data-progress-confirm-no]');
+  const statusEl = root.querySelector('[data-progress-status]');
+
+  const setStatus = (message, kind = '') => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.remove('is-ok', 'is-err');
+    if (kind === 'ok') statusEl.classList.add('is-ok');
+    if (kind === 'err') statusEl.classList.add('is-err');
+  };
+
+  if (didLastSaveFail()) {
+    setStatus(STORAGE_SAVE_WARNING, 'err');
+  }
+
   root.querySelector('[data-setting="lang"]')?.addEventListener('click', () => {
     const next = updateState({ lang: getState().lang === 'ta' ? 'en' : 'ta' });
     applyDocumentPreferences(next);
     renderValues(next);
+    if (didLastSaveFail()) setStatus(STORAGE_SAVE_WARNING, 'err');
   });
 
   root.querySelector('[data-setting="level"]')?.addEventListener('click', () => {
@@ -261,17 +295,20 @@ function bindProfileScreen(root) {
     const nextLevel = order[(order.indexOf(current) + 1) % order.length];
     const next = updateState({ level: nextLevel });
     renderValues(next);
+    if (didLastSaveFail()) setStatus(STORAGE_SAVE_WARNING, 'err');
   });
 
   root.querySelector('[data-setting="textSize"]')?.addEventListener('click', () => {
     const next = updateState({ textSize: getState().textSize === 'medium' ? 'large' : 'medium' });
     applyDocumentPreferences(next);
     renderValues(next);
+    if (didLastSaveFail()) setStatus(STORAGE_SAVE_WARNING, 'err');
   });
 
   root.querySelector('[data-setting="sound"]')?.addEventListener('click', () => {
     const next = updateState({ sound: !getState().sound });
     renderValues(next);
+    if (didLastSaveFail()) setStatus(STORAGE_SAVE_WARNING, 'err');
   });
 
   root.querySelectorAll('[data-theme-choice]').forEach((chip) => {
@@ -279,6 +316,105 @@ function bindProfileScreen(root) {
       const next = updateState({ theme: chip.dataset.themeChoice });
       applyDocumentPreferences(next);
       renderValues(next);
+      if (didLastSaveFail()) setStatus(STORAGE_SAVE_WARNING, 'err');
+    });
+  });
+
+  let pendingAction = null;
+
+  const closeConfirm = () => {
+    pendingAction = null;
+    if (confirmBox) confirmBox.hidden = true;
+  };
+
+  const openConfirm = ({ mode, prompt, confirmLabel, onConfirm }) => {
+    pendingAction = onConfirm;
+    if (confirmText) confirmText.textContent = prompt;
+    if (confirmYes) {
+      confirmYes.textContent = confirmLabel;
+      confirmYes.classList.toggle('pri', mode !== 'reset');
+      confirmYes.classList.toggle('btn-danger', mode === 'reset');
+    }
+    if (confirmBox) confirmBox.hidden = false;
+  };
+
+  confirmNo?.addEventListener('click', closeConfirm);
+  confirmYes?.addEventListener('click', () => {
+    const fn = pendingAction;
+    closeConfirm();
+    fn?.();
+  });
+
+  exportBtn?.addEventListener('click', () => {
+    closeConfirm();
+    const payload = exportProgressPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'nool-progress.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('Exported nool-progress.json.', 'ok');
+  });
+
+  importBtn?.addEventListener('click', () => {
+    closeConfirm();
+    if (!importInput) return;
+    importInput.value = '';
+    importInput.click();
+  });
+
+  importInput?.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setStatus('Could not import: Backup file is larger than 1 MB.', 'err');
+      return;
+    }
+    try {
+      const text = await file.text();
+      const check = validateImportedProgress(text);
+      if (!check.ok) {
+        setStatus(`Could not import: ${check.error}`, 'err');
+        return;
+      }
+      const { xp, leaves, completedCount } = check.summary;
+      openConfirm({
+        mode: 'import',
+        prompt: `Overwrite current progress with backup (XP ${xp}, ${leaves} leaves, ${completedCount} lessons)?`,
+        confirmLabel: 'Confirm import',
+        onConfirm: () => {
+          const res = importProgressState(check.state);
+          applyDocumentPreferences(res.state);
+          renderValues(res.state);
+          setStatus(
+            res.ok ? 'Progress imported.' : STORAGE_SAVE_WARNING,
+            res.ok ? 'ok' : 'err'
+          );
+        },
+      });
+    } catch {
+      setStatus('Could not read the selected file.', 'err');
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    openConfirm({
+      mode: 'reset',
+      prompt: 'Reset all streaks, leaves, XP, and completed lessons on this device?',
+      confirmLabel: 'Confirm reset',
+      onConfirm: () => {
+        const res = resetProgress();
+        applyDocumentPreferences(res.state);
+        renderValues(res.state);
+        setStatus(
+          res.ok ? 'Progress reset.' : STORAGE_SAVE_WARNING,
+          res.ok ? 'ok' : 'err'
+        );
+      },
     });
   });
 }
@@ -312,12 +448,18 @@ function bindLessonCompleteScreen(root, summary) {
   const streakEl = root.querySelector('[data-complete-streak]');
   const leafEl = root.querySelector('[data-complete-leaf]');
   const xpEl = root.querySelector('[data-complete-xp]');
+  const warningEl = root.querySelector('[data-complete-storage-warning]');
   const retryBtn = root.querySelector('[data-action="retry-missed"]');
   const finishBtn = root.querySelector('[data-action="finish-complete"]');
 
   if (streakEl) streakEl.textContent = `நாள் ${state.streak}`;
   animateCountUp(leafEl, summary.awardedLeaf ?? 0);
   animateCountUp(xpEl, summary.earnedXp, '+');
+  if (warningEl) {
+    const showWarning = Boolean(summary.saveFailed || didLastSaveFail());
+    warningEl.hidden = !showWarning;
+    warningEl.textContent = showWarning ? STORAGE_SAVE_WARNING : '';
+  }
 
   if (retryBtn) {
     retryBtn.addEventListener('click', () => {
@@ -372,6 +514,7 @@ function startLessonScreen({ lessonId, customLetters = null, isPractice = false 
           lessonId,
           earnedXp: result.awardedXp,
           awardedLeaf: result.awardedLeaf,
+          saveFailed: !result.saved,
           missedLetters,
         };
         renderScreen('lesson-complete');

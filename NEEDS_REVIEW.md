@@ -24,6 +24,14 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `index.html:340`: `"System"` (Theme selector chip placeholder)
 - [ ] `index.html:341`: `"Light"` (Theme selector chip placeholder)
 - [ ] `index.html:342`: `"Dark"` (Theme selector chip placeholder)
+- [ ] `index.html:349`: `"Export progress"` (Profile Settings export row label placeholder)
+- [ ] `index.html:350`: `"nool-progress.json"` (Export filename value label)
+- [ ] `index.html:353`: `"Import progress"` (Profile Settings import row label placeholder)
+- [ ] `index.html:354`: `"JSON"` (Import format label placeholder)
+- [ ] `index.html:357`: `"Reset progress"` (Profile Settings reset row label placeholder)
+- [ ] `index.html:358`: `"Reset"` (Reset action value label placeholder)
+- [ ] `index.html:365`: `"Confirm"` (Inline confirmation default confirm button placeholder)
+- [ ] `index.html:366`: `"Cancel"` (Inline confirmation cancel button placeholder)
 
 ### `src/js/app.js`
 - [ ] `src/js/app.js:12-14` & `index.html:330`: Mixed-language level setting value — `"தொடக்கம்"` (Tamil, for Starter) vs `"Reader"` and `"Scholar"` (English) in `LEVEL_LABELS` (`setting`). Needs consistent Tamil labels from a native speaker.
@@ -35,6 +43,19 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `src/js/app.js:200`: `"English"` (Profile `மொழி` setting value when English is active)
 - [ ] `src/js/app.js:202`: `"Large"` (Profile `எழுத்து அளவு` setting value when large text is active)
 - [ ] `src/js/app.js:203`: `"Off"` (Profile `ஒலி` setting value when sound is off)
+- [ ] `src/js/app.js:358`: `"Exported nool-progress.json."` (Export status confirmation placeholder)
+- [ ] `src/js/app.js:372` & `src/js/app.js:378`: `` `Could not import: ${check.error}` `` / `"Could not import: Backup file is larger than 1 MB."` (Import validation failure message placeholder)
+- [ ] `src/js/app.js:385`: `` `Overwrite current progress with backup (XP ${xp}, ${leaves} leaves, ${completedCount} lessons)?` `` (Import confirmation prompt placeholder)
+- [ ] `src/js/app.js:386`: `"Confirm import"` (Import confirm button label placeholder)
+- [ ] `src/js/app.js:392`: `"Progress imported."` (Import status message placeholder)
+- [ ] `src/js/app.js:398`: `"Could not read the selected file."` (File read error placeholder)
+- [ ] `src/js/app.js:405`: `"Reset all streaks, leaves, XP, and completed lessons on this device?"` (Reset confirmation prompt placeholder)
+- [ ] `src/js/app.js:406`: `"Confirm reset"` (Reset confirm button label placeholder)
+- [ ] `src/js/app.js:412`: `"Progress reset."` (Reset status message placeholder)
+
+### `src/js/state.js`
+- [ ] `src/js/state.js:6-7`: `"Progress could not be saved on this device. Use Export progress to keep a copy."` (`STORAGE_SAVE_WARNING`, shown in Profile status and Lesson complete when `localStorage` is full/blocked)
+- [ ] `src/js/state.js:244-330`: Validation error messages returned by `validateImportedProgress` (`"Could not read backup text."`, `"Backup file is larger than 1 MB."`, `"Invalid JSON file."`, `"Progress file must be a JSON object."`, `"This file is not a Nool progress backup."`, `"Unsupported backup schema version."`, `"Missing expected Nool progress fields."`, `"Invalid language value in backup."`, `"Invalid level value in backup."`, `"Invalid daily goal value in backup."`, `"Invalid text size value in backup."`, `"Invalid theme value in backup."`, `"Invalid sound setting in backup."`, `"Invalid onboarded flag in backup."`, `` `Invalid ${numField} value in backup.` ``, `` `${numField} value in backup is too large.` ``, `"Invalid completed lessons list in backup."`)
 
 ### `src/js/lesson.js`
 - [ ] `src/js/lesson.js:91`: `"Sound is off in Settings"` (Lesson/Explore audio status note when sound is disabled)

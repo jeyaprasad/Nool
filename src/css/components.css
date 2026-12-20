@@ -852,6 +852,76 @@ body.text-large .lesson-feedback {
   color: var(--text);
 }
 
+.setting-row--en {
+  font-family: var(--font-en);
+}
+
+.setting-row--danger .setting-value {
+  color: var(--feedback-no-text);
+}
+
+.progress-confirm {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card-lg);
+  border: 1.5px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.progress-confirm-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.progress-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.progress-confirm-actions .btn {
+  flex: 1;
+  min-height: var(--touch-target-min);
+  padding: 10px 14px;
+  font-size: 16px;
+}
+
+.btn-danger {
+  background: var(--feedback-no-bg);
+  color: var(--feedback-no-text);
+  border: 1.5px solid var(--feedback-no-text);
+  box-shadow: none;
+}
+
+.progress-status {
+  margin-top: 22px;
+  margin-bottom: 12px;
+  min-height: 22px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.progress-status.is-ok {
+  color: var(--feedback-ok-text);
+}
+
+.progress-status.is-err {
+  color: var(--feedback-no-text);
+}
+
+.complete-storage-warning {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid var(--feedback-no-text);
+  background: var(--feedback-no-bg);
+  text-align: center;
+}
+
 .theme-chips {
   display: flex;
   gap: 8px;
