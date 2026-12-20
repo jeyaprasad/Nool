@@ -12,8 +12,13 @@
     - Prints per-run `RUN_SUMMARY | <tag> | 13/13 PASS` and computes `TOTAL` by counting `PASS | ` / `FAIL | ` output lines.
   - Result: `TOTAL: 52/52 PASS, 0 FAIL` (`13/13` per run × 4 runs, `0` page errors, `0` unexpected console errors).
 
+- **STEP 5 — Accessibility pass without libraries**:
+  - Updated [index.html](file:///d:/Projects/Nool/index.html), [components.css](file:///d:/Projects/Nool/src/css/components.css), [lesson.js](file:///d:/Projects/Nool/src/js/lesson.js), [path.js](file:///d:/Projects/Nool/src/js/path.js), [app.js](file:///d:/Projects/Nool/src/js/app.js), [NEEDS_REVIEW.md](file:///d:/Projects/Nool/NEEDS_REVIEW.md), and bumped [service-worker.js](file:///d:/Projects/Nool/service-worker.js) to `nool-v16`.
+  - Added accessible `Escape` close-lesson confirmation dialog (`role="alertdialog"`, focus trap, second `Escape` dismissal, focus restoration), `role="status" aria-live="polite"` on lesson feedback / audio status / explore status, explicit `lang="ta"` and `lang="en"` on Tamil, English, and mixed-language spans, `role="img"` on scroll slots & stat pills, and descriptive `alt` text on Welcome / Lesson complete / Profile avatar mascots (decorative mascots remain `alt="" aria-hidden="true"`).
+  - Verified before/after with [a11y_audit.py](file:///d:/Projects/Nool/tools/a11y_audit.py) across Light & Dark themes and re-verified regression suite [test_all.py](file:///d:/Projects/Nool/tools/test_all.py).
+
 ## Half Done
-- None (stopped cleanly at the end of STEP 4 awaiting `"continue"`).
+- None (all 5 steps complete; awaiting native Tamil speaker review for strings in `NEEDS_REVIEW.md`).
 
 ## Next Action
-- Wait for user `"continue"`, then execute **STEP 5 — Accessibility pass without libraries** (Tab navigation + visible focus rings in both themes, Enter/Space on tiles and buttons, Escape closes lesson with confirm, sensible `aria-label` on icon-only buttons, `aria-live` on correct/not-yet feedback, `lang="ta"` on Tamil text and `lang="en"` on English text, alt text on mascot images / decorative ones `aria-hidden`, before/after evidence, `NEEDS_REVIEW.md` entries, and final summary).
+- Native-speaker review of `NEEDS_REVIEW.md`, or commit/push when requested.

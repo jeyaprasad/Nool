@@ -215,6 +215,7 @@ export async function renderPath(root, { unitData, unitFile = null, state, onSta
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'path-node';
+    btn.lang = 'en';
     btn.style.left = `${pos.centerPct}%`;
     btn.style.top = `${pos.top}px`;
 
@@ -235,6 +236,7 @@ export async function renderPath(root, { unitData, unitFile = null, state, onSta
       btn.setAttribute('aria-label', `Start lesson ${lesson.id}`);
       const badge = document.createElement('span');
       badge.className = 'tt path-node-letter';
+      badge.lang = 'ta';
       badge.textContent = getNodeBadge(lesson, resolvedUnit);
       btn.appendChild(badge);
       btn.addEventListener('click', () => onStartLesson(lesson.id));
@@ -269,6 +271,7 @@ export async function renderPath(root, { unitData, unitFile = null, state, onSta
   if (!allDone) {
     const bubble = document.createElement('div');
     bubble.className = 'path-bubble';
+    bubble.lang = 'ta';
     bubble.textContent = 'தொடங்கு';
     riverEl.appendChild(bubble);
     positionBubble(bubble, riverContainer, nodeLayout, activeLayout, activeIndex, allDone);

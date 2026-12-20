@@ -912,6 +912,40 @@ body.text-large .lesson-feedback {
   color: var(--feedback-no-text);
 }
 
+.lesson-close-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 16, 40, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lesson-close-backdrop[hidden] {
+  display: none;
+}
+
+.lesson-close-dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px;
+  border-radius: var(--radius-card-lg);
+  border: 1.5px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.lesson-close-confirm-text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .complete-storage-warning {
   width: 100%;
   margin-top: 12px;

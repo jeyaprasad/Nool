@@ -30,6 +30,9 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `index.html:354`: `"JSON"` (Import format label placeholder)
 - [ ] `index.html:357`: `"Reset progress"` (Profile Settings reset row label placeholder)
 - [ ] `index.html:358`: `"Reset"` (Reset action value label placeholder)
+- [ ] `index.html:227`: `"Leave this lesson? Your current lesson progress will not be saved."` (Lesson Escape/close confirmation prompt placeholder)
+- [ ] `index.html:229`: `"Stay"` (Lesson close confirmation cancel button placeholder)
+- [ ] `index.html:230`: `"Leave lesson"` (Lesson close confirmation confirm button placeholder)
 - [ ] `index.html:365`: `"Confirm"` (Inline confirmation default confirm button placeholder)
 - [ ] `index.html:366`: `"Cancel"` (Inline confirmation cancel button placeholder)
 
@@ -66,9 +69,12 @@ verbatim from `design/DESIGN-SPEC.md`.
 - [ ] `src/js/lesson.js:150`: `` `${speechResult.reason} · Tap tile or listen again` `` (`"Tap tile or listen again"` audio instruction)
 - [ ] `src/js/lesson.js:279` & `src/js/lesson.js:288`: `` `${question.target.letter} (${question.target.roman}) · ${question.target.length}` `` (Feedback detail using English `"short"` / `"long"` from `src/data/unit1-vowels.json`)
 
-## Non-spec `aria-label` strings (screen-reader only)
-- [ ] `index.html:55` & `src/js/app.js:33`: `"Switch to dark theme"` / `"Switch to light theme"` (Desktop corner theme toggle button `aria-label`)
-- [ ] `index.html:114`: `"Learn path"`
+## Non-spec `aria-label` and `alt` strings (screen-reader only)
+- [ ] `index.html:55` & `src/js/app.js:46`: `"Switch to dark theme"` / `"Switch to light theme"` (Desktop corner theme toggle button `aria-label`)
+- [ ] `index.html:65`: `"Bonnet macaque mascot waving hello"` (Welcome mascot `alt` text)
+- [ ] `index.html:145`: `"Learn path"`
+- [ ] `index.html:257`: `"Bonnet macaque mascot holding a golden palm leaf"` (Lesson complete mascot `alt` text)
+- [ ] `index.html:300`: `"Learner profile avatar: bonnet macaque mascot"` (Profile avatar mascot `alt` text)
 - [ ] `src/js/app.js:135`: `` `${item.letter} (${item.roman}), ${item.length}` ``
 - [ ] `src/js/app.js:187`: `` `Scroll ${i + 1} sealed` ``
 - [ ] `src/js/app.js:189`: `` `Scroll ${i + 1} empty` ``

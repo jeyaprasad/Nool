@@ -33,26 +33,26 @@
 <body>
   <div id="shell" class="app-shell">
     <nav id="app-nav" class="tab-nav" aria-label="Main" hidden>
-      <div class="tt tab-brand">நூல்</div>
+      <div class="tt tab-brand" lang="ta">நூல்</div>
       <button type="button" class="tab-btn is-active" data-nav="path">
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-book-open"></use></svg>
-        <span>கற்க</span>
+        <span lang="ta">கற்க</span>
       </button>
       <button type="button" class="tab-btn" data-nav="practice">
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-target"></use></svg>
-        <span>பயிற்சி</span>
+        <span lang="ta">பயிற்சி</span>
       </button>
       <button type="button" class="tab-btn" data-nav="explore">
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-compass"></use></svg>
-        <span>ஆராய்க</span>
+        <span lang="ta">ஆராய்க</span>
       </button>
       <button type="button" class="tab-btn" data-nav="profile">
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-user"></use></svg>
-        <span>நான்</span>
+        <span lang="ta">நான்</span>
       </button>
     </nav>
     <main id="app" class="app-main"></main>
-    <button type="button" id="theme-corner-toggle" class="theme-corner-btn" aria-label="Switch to dark theme">
+    <button type="button" id="theme-corner-toggle" class="theme-corner-btn" lang="en" aria-label="Switch to dark theme">
       <svg class="icon" width="22" height="22" aria-hidden="true"><use data-theme-icon href="public/icons/sprite.svg#icon-moon"></use></svg>
     </button>
   </div>
@@ -61,20 +61,20 @@
   <template id="screen-welcome">
     <section class="screen welcome" aria-labelledby="welcome-title">
       <div class="welcome-hero">
-        <div class="mascot-slot mascot-slot--welcome" data-mascot-slot="welcome" aria-hidden="true">
-          <img class="mascot-img mascot-img--welcome" src="public/mascot/monkey-wave.webp" width="200" height="281" decoding="async" alt="" aria-hidden="true">
+        <div class="mascot-slot mascot-slot--welcome" data-mascot-slot="welcome">
+          <img class="mascot-img mascot-img--welcome" src="public/mascot/monkey-wave.webp" width="200" height="281" decoding="async" lang="en" alt="Bonnet macaque mascot waving hello">
         </div>
-        <h1 id="welcome-title" class="tt welcome-wordmark">நூல்</h1>
-        <div class="welcome-tagline">நூல்களின் வழியே தமிழ் கற்போம்</div>
-        <div class="en welcome-tagline-en">Learn Tamil through its classics</div>
+        <h1 id="welcome-title" class="tt welcome-wordmark" lang="ta">நூல்</h1>
+        <div class="welcome-tagline" lang="ta">நூல்களின் வழியே தமிழ் கற்போம்</div>
+        <div class="en welcome-tagline-en" lang="en">Learn Tamil through its classics</div>
         <div class="welcome-langs">
-          <button type="button" class="btn pri btn-chip" data-lang="ta" aria-pressed="true">தமிழ்</button>
-          <button type="button" class="btn sec btn-chip btn-en" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="btn pri btn-chip" data-lang="ta" lang="ta" aria-pressed="true">தமிழ்</button>
+          <button type="button" class="btn sec btn-chip btn-en" data-lang="en" lang="en" aria-pressed="false">English</button>
         </div>
       </div>
       <div class="welcome-actions">
-        <button type="button" class="btn pri" data-action="start">தொடங்கு</button>
-        <button type="button" class="btn sec btn-known" data-action="known">எனக்குத் தமிழ் தெரியும்</button>
+        <button type="button" class="btn pri" data-action="start" lang="ta">தொடங்கு</button>
+        <button type="button" class="btn sec btn-known" data-action="known" lang="ta">எனக்குத் தமிழ் தெரியும்</button>
       </div>
     </section>
   </template>
@@ -83,7 +83,7 @@
   <template id="screen-level-goal">
     <section class="screen level-screen" aria-labelledby="level-title">
       <div class="top-bar">
-        <button type="button" class="icon-btn" data-action="back" aria-label="Back">
+        <button type="button" class="icon-btn" data-action="back" lang="en" aria-label="Back">
           <svg class="icon" width="26" height="26" aria-hidden="true"><use href="public/icons/sprite.svg#icon-chevron-left"></use></svg>
         </button>
         <div class="progress-track" aria-hidden="true">
@@ -93,8 +93,8 @@
 
       <div class="level-intro">
         <div class="level-intro-copy">
-          <h1 id="level-title" class="page-title">உங்களுக்குத் தமிழ் எவ்வளவு தெரியும்?</h1>
-          <div class="en page-subtitle">How much Tamil do you know?</div>
+          <h1 id="level-title" class="page-title" lang="ta">உங்களுக்குத் தமிழ் எவ்வளவு தெரியும்?</h1>
+          <div class="en page-subtitle" lang="en">How much Tamil do you know?</div>
         </div>
         <div class="mascot-slot mascot-slot--level" aria-hidden="true">
           <img class="mascot-img mascot-img--level" src="public/mascot/monkey-think.webp" width="56" height="79" decoding="async" alt="" aria-hidden="true">
@@ -103,65 +103,65 @@
 
       <div class="level-options">
         <button type="button" class="option-card is-selected" data-level="starter" aria-pressed="true">
-          <span class="tt option-card-badge">அ ஆ இ</span>
+          <span class="tt option-card-badge" lang="ta">அ ஆ இ</span>
           <span>
-            <span class="option-card-title">எனக்குத் தமிழ் எழுத்துகள் தெரியாது</span>
-            <span class="en option-card-sub">I can't read Tamil yet</span>
+            <span class="option-card-title" lang="ta">எனக்குத் தமிழ் எழுத்துகள் தெரியாது</span>
+            <span class="en option-card-sub" lang="en">I can't read Tamil yet</span>
           </span>
         </button>
         <button type="button" class="option-card" data-level="reader" aria-pressed="false">
-          <span class="tt option-card-badge">அம்மா</span>
+          <span class="tt option-card-badge" lang="ta">அம்மா</span>
           <span>
-            <span class="option-card-title">எனக்குத் தமிழ் படிக்கத் தெரியும்</span>
-            <span class="en option-card-sub">I can read Tamil</span>
+            <span class="option-card-title" lang="ta">எனக்குத் தமிழ் படிக்கத் தெரியும்</span>
+            <span class="en option-card-sub" lang="en">I can read Tamil</span>
           </span>
         </button>
         <button type="button" class="option-card" data-level="scholar" aria-pressed="false">
-          <span class="tt option-card-badge">குறள்</span>
+          <span class="tt option-card-badge" lang="ta">குறள்</span>
           <span>
-            <span class="option-card-title">நான் பழந்தமிழ் நூல்களைப் படிப்பேன்</span>
-            <span class="en option-card-sub">I read classical Tamil</span>
+            <span class="option-card-title" lang="ta">நான் பழந்தமிழ் நூல்களைப் படிப்பேன்</span>
+            <span class="en option-card-sub" lang="en">I read classical Tamil</span>
           </span>
         </button>
       </div>
 
-      <h2 class="section-heading">தினமும் எவ்வளவு நேரம்?</h2>
-      <div class="en section-subheading">Daily goal</div>
+      <h2 class="section-heading" lang="ta">தினமும் எவ்வளவு நேரம்?</h2>
+      <div class="en section-subheading" lang="en">Daily goal</div>
 
       <div class="goal-options">
-        <button type="button" class="btn sec goal-chip" data-goal="5" aria-pressed="false"><span>5</span> <span>நிமிடம்</span></button>
-        <button type="button" class="btn sec goal-chip is-selected" data-goal="10" aria-pressed="true"><span>10</span> <span>நிமிடம்</span></button>
-        <button type="button" class="btn sec goal-chip" data-goal="15" aria-pressed="false"><span>15</span> <span>நிமிடம்</span></button>
+        <button type="button" class="btn sec goal-chip" data-goal="5" lang="ta" aria-pressed="false"><span>5</span> <span>நிமிடம்</span></button>
+        <button type="button" class="btn sec goal-chip is-selected" data-goal="10" lang="ta" aria-pressed="true"><span>10</span> <span>நிமிடம்</span></button>
+        <button type="button" class="btn sec goal-chip" data-goal="15" lang="ta" aria-pressed="false"><span>15</span> <span>நிமிடம்</span></button>
       </div>
 
       <div class="screen-footer-cta">
-        <button type="button" class="btn pri" data-action="continue">தொடர்க</button>
+        <button type="button" class="btn pri" data-action="continue" lang="ta">தொடர்க</button>
       </div>
     </section>
   </template>
 
   <!-- 3. Learn Path -->
   <template id="screen-path">
-    <section class="screen screen--tabbed" aria-label="Learn path">
+    <section class="screen screen--tabbed" lang="en" aria-label="Learn path">
       <header class="path-header">
-        <span class="path-pill path-stat" aria-label="Streak 0 days">
+        <span class="path-pill path-stat" role="img" lang="en" aria-label="Streak 0 days">
           <svg class="icon path-stat-icon--streak" width="20" height="20" aria-hidden="true"><use href="public/icons/sprite.svg#icon-flame"></use></svg>
-          <span data-stat="streak">0</span>
+          <span data-stat="streak" aria-hidden="true">0</span>
         </span>
-        <span class="path-pill path-stat" aria-label="0 leaves">
+        <span class="path-pill path-stat" role="img" lang="en" aria-label="0 leaves">
           <svg class="icon path-stat-icon--leaf" width="20" height="20" aria-hidden="true"><use href="public/icons/sprite.svg#icon-leaf"></use></svg>
-          <span data-stat="leaves">0</span>
+          <span data-stat="leaves" aria-hidden="true">0</span>
         </span>
-        <span class="path-pill path-goal" data-stat="goal">இலக்கு 0/10</span>
+        <span class="path-pill path-goal" data-stat="goal" lang="ta">இலக்கு 0/10</span>
       </header>
 
       <section class="unit-banner">
         <div class="unit-banner-text">
-          <div class="unit-banner-kicker">அலகு 1</div>
-          <h1 class="tt unit-banner-title" data-unit-title-ta>உயிர் எழுத்துகள்</h1>
-          <div class="en unit-banner-en" data-unit-title-en>Unit 1 · Vowels</div>
+          <div class="unit-banner-kicker" lang="ta">அலகு 1</div>
+          <h1 class="tt unit-banner-title" data-unit-title-ta lang="ta">உயிர் எழுத்துகள்</h1>
+          <div class="en unit-banner-en" data-unit-title-en lang="en">Unit 1 · Vowels</div>
         </div>
-        <button type="button" class="btn btn-banner" data-action="continue-unit">தொடர்க</button>
+        <button type="button" class="btn btn-banner" data-action="continue-unit" lang="ta">தொடர்க</button>
       </section>
 
       <div class="river">
@@ -175,8 +175,8 @@
       <div class="unit-locked-wrap">
         <img class="mascot-peek-img" src="public/mascot/monkey-peek.webp" width="96" height="89" decoding="async" alt="" aria-hidden="true">
         <section class="unit-banner unit-banner--locked">
-          <div class="unit-banner-kicker">அலகு 2</div>
-          <div class="tt unit-banner-locked-title">மெய் எழுத்துகள்</div>
+          <div class="unit-banner-kicker" lang="ta">அலகு 2</div>
+          <div class="tt unit-banner-locked-title" lang="ta">மெய் எழுத்துகள்</div>
         </section>
       </div>
     </section>
@@ -186,7 +186,7 @@
   <template id="screen-lesson">
     <section class="screen lesson-screen" aria-labelledby="lesson-prompt-title">
       <div class="top-bar">
-        <button type="button" class="icon-btn" data-action="close-lesson" aria-label="Close lesson">
+        <button type="button" class="icon-btn" data-action="close-lesson" lang="en" aria-label="Close lesson">
           <svg class="icon" width="26" height="26" aria-hidden="true"><use href="public/icons/sprite.svg#icon-x"></use></svg>
         </button>
         <div class="progress-track" aria-hidden="true">
@@ -194,15 +194,15 @@
         </div>
       </div>
 
-      <h1 id="lesson-prompt-title" class="lesson-prompt">கேட்டு, சரியான எழுத்தைத் தேர்ந்தெடுங்கள்</h1>
-      <div class="en lesson-prompt-en">Listen and choose the correct letter</div>
+      <h1 id="lesson-prompt-title" class="lesson-prompt" lang="ta">கேட்டு, சரியான எழுத்தைத் தேர்ந்தெடுங்கள்</h1>
+      <div class="en lesson-prompt-en" lang="en">Listen and choose the correct letter</div>
 
       <div class="lesson-audio-wrap">
-        <button type="button" class="audio-btn" data-action="play-sound" aria-label="Play sound">
+        <button type="button" class="audio-btn" data-action="play-sound" lang="en" aria-label="Play sound">
           <svg class="icon" width="40" height="40" aria-hidden="true"><use href="public/icons/sprite.svg#icon-volume-2"></use></svg>
         </button>
-        <span class="lesson-audio-label">மீண்டும் கேட்க</span>
-        <div class="en lesson-audio-note" data-audio-status></div>
+        <span class="lesson-audio-label" lang="ta">மீண்டும் கேட்க</span>
+        <div class="en lesson-audio-note" data-audio-status lang="en" aria-live="polite"></div>
       </div>
 
       <div class="lesson-grid-wrap">
@@ -210,16 +210,26 @@
       </div>
 
       <div class="lesson-bottom">
-        <button type="button" class="btn pri" data-action="check-answer" disabled>சரிபார்க்க</button>
+        <button type="button" class="btn pri" data-action="check-answer" lang="ta" disabled>சரிபார்க்க</button>
       </div>
 
-      <div class="lesson-feedback" data-lesson-feedback hidden>
+      <div class="lesson-feedback" data-lesson-feedback role="status" aria-live="polite" aria-atomic="true" hidden>
         <div class="feedback-mascot-wrap" data-feedback-mascot aria-hidden="true"></div>
         <div>
-          <div class="lesson-feedback-title" data-feedback-title></div>
-          <div class="en lesson-feedback-detail" data-feedback-detail></div>
+          <div class="lesson-feedback-title" data-feedback-title lang="ta"></div>
+          <div class="en lesson-feedback-detail" data-feedback-detail lang="en"></div>
         </div>
-        <button type="button" class="btn pri" data-action="continue-lesson">தொடர்க</button>
+        <button type="button" class="btn pri" data-action="continue-lesson" lang="ta">தொடர்க</button>
+      </div>
+
+      <div class="lesson-close-backdrop" data-lesson-close-confirm role="alertdialog" aria-modal="true" aria-labelledby="lesson-close-confirm-text" hidden>
+        <div class="lesson-close-dialog">
+          <p id="lesson-close-confirm-text" class="en lesson-close-confirm-text" lang="en">Leave this lesson? Your current lesson progress will not be saved.</p>
+          <div class="progress-confirm-actions">
+            <button type="button" class="btn pri btn-en" data-lesson-close-confirm-no lang="en">Stay</button>
+            <button type="button" class="btn sec btn-en" data-lesson-close-confirm-yes lang="en">Leave lesson</button>
+          </div>
+        </div>
       </div>
     </section>
   </template>
@@ -243,41 +253,41 @@
           </g>
         </svg>
 
-        <div class="mascot-slot mascot-slot--complete" data-mascot-slot="complete" aria-hidden="true">
-          <img class="mascot-img mascot-img--complete" src="public/mascot/monkey-leaf.webp" width="164" height="222" decoding="async" alt="" aria-hidden="true">
+        <div class="mascot-slot mascot-slot--complete" data-mascot-slot="complete">
+          <img class="mascot-img mascot-img--complete" src="public/mascot/monkey-leaf.webp" width="164" height="222" decoding="async" lang="en" alt="Bonnet macaque mascot holding a golden palm leaf">
         </div>
 
-        <h1 id="complete-title" class="tt complete-title">பாடம் முடிந்தது!</h1>
-        <div class="en complete-subtitle">Lesson complete · மிகச் சிறப்பு!</div>
+        <h1 id="complete-title" class="tt complete-title" lang="ta">பாடம் முடிந்தது!</h1>
+        <div class="en complete-subtitle" lang="en">Lesson complete · <span lang="ta">மிகச் சிறப்பு!</span></div>
 
         <div class="stats-row">
           <div class="stat-card">
             <div class="stat-card-icon">
               <svg class="icon path-stat-icon--streak" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-flame"></use></svg>
             </div>
-            <div class="stat-card-value" data-complete-streak>நாள் 1</div>
-            <div class="stat-card-label">தொடர்ச்சி</div>
+            <div class="stat-card-value" data-complete-streak lang="ta">நாள் 1</div>
+            <div class="stat-card-label" lang="ta">தொடர்ச்சி</div>
           </div>
           <div class="stat-card">
             <div class="stat-card-icon">
               <svg class="icon path-stat-icon--leaf" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-leaf"></use></svg>
             </div>
             <div class="stat-card-value" data-complete-leaf>1</div>
-            <div class="stat-card-label">ஓலை</div>
+            <div class="stat-card-label" lang="ta">ஓலை</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-icon"><span class="stat-card-xp">XP</span></div>
+            <div class="stat-card-icon"><span class="stat-card-xp" lang="en">XP</span></div>
             <div class="stat-card-value" data-complete-xp>+40</div>
-            <div class="stat-card-label">புள்ளிகள்</div>
+            <div class="stat-card-label" lang="ta">புள்ளிகள்</div>
           </div>
         </div>
 
-        <div class="en progress-status complete-storage-warning is-err" data-complete-storage-warning role="status" aria-live="polite" hidden></div>
+        <div class="en progress-status complete-storage-warning is-err" data-complete-storage-warning lang="en" role="status" aria-live="polite" hidden></div>
       </div>
 
       <div class="complete-actions">
-        <button type="button" class="btn sec btn-known btn-balanced" data-action="retry-missed">தவறியவற்றை மீண்டும் பயில்க</button>
-        <button type="button" class="btn pri" data-action="finish-complete">தொடர்க</button>
+        <button type="button" class="btn sec btn-known btn-balanced" data-action="retry-missed" lang="ta">தவறியவற்றை மீண்டும் பயில்க</button>
+        <button type="button" class="btn pri" data-action="finish-complete" lang="ta">தொடர்க</button>
       </div>
     </section>
   </template>
@@ -287,11 +297,11 @@
     <section class="screen screen--tabbed profile-screen" aria-labelledby="profile-title">
       <div class="profile-header">
         <div class="profile-avatar">
-          <img class="mascot-avatar-img" src="public/mascot/monkey-wave.webp" width="84" height="84" decoding="async" alt="" aria-hidden="true">
+          <img class="mascot-avatar-img" src="public/mascot/monkey-wave.webp" width="84" height="84" decoding="async" lang="en" alt="Learner profile avatar: bonnet macaque mascot">
         </div>
         <div>
-          <h1 id="profile-title" class="profile-name">கற்பவர்</h1>
-          <div class="en profile-level" data-profile-level>Learner · Starter</div>
+          <h1 id="profile-title" class="profile-name" lang="ta">கற்பவர்</h1>
+          <div class="en profile-level" data-profile-level lang="en">Learner · Starter</div>
         </div>
       </div>
 
@@ -301,82 +311,82 @@
             <svg class="icon path-stat-icon--streak" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-flame"></use></svg>
           </div>
           <div class="stat-card-value" data-profile-streak>0</div>
-          <div class="stat-card-label">நாள்</div>
+          <div class="stat-card-label" lang="ta">நாள்</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-icon">
             <svg class="icon path-stat-icon--leaf" width="24" height="24" aria-hidden="true"><use href="public/icons/sprite.svg#icon-leaf"></use></svg>
           </div>
           <div class="stat-card-value" data-profile-leaves>0</div>
-          <div class="stat-card-label">ஓலை</div>
+          <div class="stat-card-label" lang="ta">ஓலை</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-icon"><span class="stat-card-xp">XP</span></div>
+          <div class="stat-card-icon"><span class="stat-card-xp" lang="en">XP</span></div>
           <div class="stat-card-value" data-profile-xp>0</div>
-          <div class="stat-card-label">புள்ளிகள்</div>
+          <div class="stat-card-label" lang="ta">புள்ளிகள்</div>
         </div>
       </div>
 
-      <h2 class="profile-section-title">என் ஓலைச்சுவடி <span class="en" style="font-size:16px;font-weight:400">My Book</span></h2>
+      <h2 class="profile-section-title" lang="ta">என் ஓலைச்சுவடி <span class="en" lang="en" style="font-size:16px;font-weight:400">My Book</span></h2>
       <div class="scroll-slots" data-profile-scrolls></div>
 
-      <h2 class="profile-section-title">அமைப்புகள்</h2>
+      <h2 class="profile-section-title" lang="ta">அமைப்புகள்</h2>
       <div class="settings-list">
         <!-- Hidden until real Tamil/English UI translation exists; state.lang and <html lang> remain active. -->
         <button type="button" class="setting-row" data-setting="lang" hidden>
-          <span>மொழி</span>
-          <span class="setting-value" data-setting-val="lang">தமிழ்</span>
+          <span lang="ta">மொழி</span>
+          <span class="setting-value" data-setting-val="lang" lang="ta">தமிழ்</span>
         </button>
         <button type="button" class="setting-row" data-setting="level">
-          <span>நிலை</span>
-          <span class="setting-value" data-setting-val="level">தொடக்கம்</span>
+          <span lang="ta">நிலை</span>
+          <span class="setting-value" data-setting-val="level" lang="ta">தொடக்கம்</span>
         </button>
         <button type="button" class="setting-row" data-setting="textSize">
-          <span>எழுத்து அளவு</span>
-          <span class="setting-value" data-setting-val="textSize">நடுத்தரம்</span>
+          <span lang="ta">எழுத்து அளவு</span>
+          <span class="setting-value" data-setting-val="textSize" lang="ta">நடுத்தரம்</span>
         </button>
         <button type="button" class="setting-row" data-setting="sound">
-          <span>ஒலி</span>
-          <span class="setting-value" data-setting-val="sound">இயக்கம்</span>
+          <span lang="ta">ஒலி</span>
+          <span class="setting-value" data-setting-val="sound" lang="ta">இயக்கம்</span>
         </button>
         <div class="setting-row setting-row--theme">
-          <span id="setting-theme-label" class="setting-label--en">Theme</span>
+          <span id="setting-theme-label" class="setting-label--en" lang="en">Theme</span>
           <div class="theme-chips" role="group" aria-labelledby="setting-theme-label">
-            <button type="button" class="theme-chip" data-theme-choice="system" aria-pressed="true">System</button>
-            <button type="button" class="theme-chip" data-theme-choice="light" aria-pressed="false">Light</button>
-            <button type="button" class="theme-chip" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="theme-chip" data-theme-choice="system" lang="en" aria-pressed="true">System</button>
+            <button type="button" class="theme-chip" data-theme-choice="light" lang="en" aria-pressed="false">Light</button>
+            <button type="button" class="theme-chip" data-theme-choice="dark" lang="en" aria-pressed="false">Dark</button>
           </div>
         </div>
-        <button type="button" class="setting-row setting-row--en" data-action="export-progress">
+        <button type="button" class="setting-row setting-row--en" data-action="export-progress" lang="en">
           <span>Export progress</span>
           <span class="setting-value">nool-progress.json</span>
         </button>
-        <button type="button" class="setting-row setting-row--en" data-action="import-progress">
+        <button type="button" class="setting-row setting-row--en" data-action="import-progress" lang="en">
           <span>Import progress</span>
           <span class="setting-value">JSON</span>
         </button>
-        <button type="button" class="setting-row setting-row--en setting-row--danger" data-action="reset-progress">
+        <button type="button" class="setting-row setting-row--en setting-row--danger" data-action="reset-progress" lang="en">
           <span>Reset progress</span>
           <span class="setting-value">Reset</span>
         </button>
       </div>
       <input type="file" accept=".json,application/json" data-import-input hidden>
       <div class="progress-confirm" data-progress-confirm hidden>
-        <p class="en progress-confirm-text" data-progress-confirm-text></p>
+        <p class="en progress-confirm-text" data-progress-confirm-text lang="en"></p>
         <div class="progress-confirm-actions">
-          <button type="button" class="btn pri btn-en" data-progress-confirm-yes>Confirm</button>
-          <button type="button" class="btn sec btn-en" data-progress-confirm-no>Cancel</button>
+          <button type="button" class="btn pri btn-en" data-progress-confirm-yes lang="en">Confirm</button>
+          <button type="button" class="btn sec btn-en" data-progress-confirm-no lang="en">Cancel</button>
         </div>
       </div>
-      <div class="en progress-status" data-progress-status role="status" aria-live="polite"></div>
+      <div class="en progress-status" data-progress-status lang="en" role="status" aria-live="polite"></div>
     </section>
   </template>
 
   <!-- 7. Practice Tab -->
   <template id="screen-practice">
     <section class="screen screen--tabbed hub-screen" aria-labelledby="practice-title">
-      <h1 id="practice-title" class="page-title" style="margin-top:0">பயிற்சி</h1>
-      <div class="en page-subtitle">Practice · Unit 1 Vowels</div>
+      <h1 id="practice-title" class="page-title" lang="ta" style="margin-top:0">பயிற்சி</h1>
+      <div class="en page-subtitle" lang="en">Practice · Unit 1 Vowels</div>
 
       <div class="practice-cards">
         <div class="hub-card">
@@ -384,20 +394,20 @@
             <span class="hub-card-chip hub-card-chip--sky" aria-hidden="true">
               <svg class="icon" width="22" height="22"><use href="public/icons/sprite.svg#icon-book-open"></use></svg>
             </span>
-            <div class="tt hub-card-title">உயிர் எழுத்துகள்</div>
+            <div class="tt hub-card-title" lang="ta">உயிர் எழுத்துகள்</div>
           </div>
-          <div class="en hub-card-sub">Review all 12 Tamil vowels (அ – ஔ)</div>
-          <button type="button" class="btn pri" data-action="practice-all">தொடங்கு</button>
+          <div class="en hub-card-sub" lang="en">Review all 12 Tamil vowels (<span lang="ta">அ – ஔ</span>)</div>
+          <button type="button" class="btn pri" data-action="practice-all" lang="ta">தொடங்கு</button>
         </div>
         <div class="hub-card">
           <div class="hub-card-head">
             <span class="hub-card-chip hub-card-chip--lilac" aria-hidden="true">
               <svg class="icon" width="22" height="22"><use href="public/icons/sprite.svg#icon-target"></use></svg>
             </span>
-            <div class="hub-card-heading">குறில் · நெடில்</div>
+            <div class="hub-card-heading" lang="ta">குறில் · நெடில்</div>
           </div>
-          <div class="en hub-card-sub">Short vs Long vowel pairs</div>
-          <button type="button" class="btn sec" data-action="practice-pairs">தொடங்கு</button>
+          <div class="en hub-card-sub" lang="en">Short vs Long vowel pairs</div>
+          <button type="button" class="btn sec" data-action="practice-pairs" lang="ta">தொடங்கு</button>
         </div>
       </div>
     </section>
@@ -406,9 +416,9 @@
   <!-- 8. Explore Tab -->
   <template id="screen-explore">
     <section class="screen screen--tabbed hub-screen" aria-labelledby="explore-title">
-      <h1 id="explore-title" class="page-title" style="margin-top:0">ஆராய்க</h1>
-      <div class="en page-subtitle">Explore · உயிர் எழுத்துகள் (12 Vowels)</div>
-      <div class="en" style="font-size:15px" data-explore-status>Tap any vowel to listen</div>
+      <h1 id="explore-title" class="page-title" lang="ta" style="margin-top:0">ஆராய்க</h1>
+      <div class="en page-subtitle" lang="en">Explore · <span lang="ta">உயிர் எழுத்துகள்</span> (12 Vowels)</div>
+      <div class="en" lang="en" style="font-size:15px" data-explore-status role="status" aria-live="polite">Tap any vowel to listen</div>
       <div class="explore-grid" data-explore-grid></div>
     </section>
   </template>

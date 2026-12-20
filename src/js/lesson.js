@@ -285,13 +285,74 @@ export async function mountLesson(root, { unitData, unitFile = null, lessonId, c
   const feedbackTitleEl = root.querySelector('[data-feedback-title]');
   const feedbackDetailEl = root.querySelector('[data-feedback-detail]');
   const continueBtn = root.querySelector('[data-action="continue-lesson"]');
+  const closeConfirmEl = root.querySelector('[data-lesson-close-confirm]');
+  const closeConfirmStayBtn = root.querySelector('[data-lesson-close-confirm-no]');
+  const closeConfirmLeaveBtn = root.querySelector('[data-lesson-close-confirm-yes]');
 
-  closeBtn?.addEventListener('click', () => {
+  let previousFocusBeforeConfirm = null;
+
+  const exitLesson = () => {
+    document.removeEventListener('keydown', handleLessonKeyDown);
     playbackToken += 1;
     stopRecordedAudio();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     onClose();
-  });
+  };
+
+  const openCloseConfirm = () => {
+    if (!closeConfirmEl) {
+      exitLesson();
+      return;
+    }
+    previousFocusBeforeConfirm = document.activeElement instanceof HTMLElement ? document.activeElement : closeBtn;
+    closeConfirmEl.hidden = false;
+    closeConfirmStayBtn?.focus({ preventScroll: true });
+  };
+
+  const dismissCloseConfirm = ({ restoreFocus = true } = {}) => {
+    if (!closeConfirmEl) return;
+    closeConfirmEl.hidden = true;
+    if (restoreFocus && previousFocusBeforeConfirm?.isConnected) {
+      previousFocusBeforeConfirm.focus({ preventScroll: true });
+    } else if (restoreFocus) {
+      closeBtn?.focus({ preventScroll: true });
+    }
+  };
+
+  function handleLessonKeyDown(event) {
+    if (!screenEl?.isConnected) {
+      document.removeEventListener('keydown', handleLessonKeyDown);
+      return;
+    }
+    const dialogOpen = Boolean(closeConfirmEl && !closeConfirmEl.hidden);
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (dialogOpen) {
+        dismissCloseConfirm({ restoreFocus: true });
+      } else {
+        openCloseConfirm();
+      }
+      return;
+    }
+    if (dialogOpen && event.key === 'Tab') {
+      const focusables = [closeConfirmStayBtn, closeConfirmLeaveBtn].filter(Boolean);
+      if (focusables.length === 2) {
+        if (event.shiftKey && document.activeElement === focusables[0]) {
+          event.preventDefault();
+          focusables[1].focus();
+        } else if (!event.shiftKey && document.activeElement === focusables[1]) {
+          event.preventDefault();
+          focusables[0].focus();
+        }
+      }
+    }
+  }
+
+  document.addEventListener('keydown', handleLessonKeyDown);
+
+  closeBtn?.addEventListener('click', openCloseConfirm);
+  closeConfirmStayBtn?.addEventListener('click', () => dismissCloseConfirm({ restoreFocus: true }));
+  closeConfirmLeaveBtn?.addEventListener('click', exitLesson);
 
   function updateAudioHint(question, speechResult) {
     if (!audioStatusEl) return;
@@ -322,6 +383,7 @@ export async function mountLesson(root, { unitData, unitFile = null, lessonId, c
   function renderQuestion() {
     const question = queue[currentIndex];
     if (!question) {
+      document.removeEventListener('keydown', handleLessonKeyDown);
       playbackToken += 1;
       stopRecordedAudio();
       const perfectBonus = missedLetters.size === 0 ? 10 : 0;
@@ -366,11 +428,13 @@ export async function mountLesson(root, { unitData, unitFile = null, lessonId, c
 
       const glyph = document.createElement('span');
       glyph.className = 'tt lesson-tile-letter';
+      glyph.lang = 'ta';
       glyph.textContent = choice.letter;
       tile.appendChild(glyph);
 
       const roman = document.createElement('span');
       roman.className = 'en lesson-tile-roman';
+      roman.lang = 'en';
       if (state.level === 'starter') {
         roman.textContent = choice.roman;
       } else if (state.level === 'reader') {
@@ -440,13 +504,21 @@ export async function mountLesson(root, { unitData, unitFile = null, lessonId, c
       feedbackMascotEl.replaceChildren(img);
     }
 
+    const renderFeedbackDetail = (target) => {
+      if (!feedbackDetailEl) return;
+      const letterSpan = document.createElement('span');
+      letterSpan.lang = 'ta';
+      letterSpan.textContent = target.letter;
+      feedbackDetailEl.replaceChildren(letterSpan, ` (${target.roman}) · ${target.length}`);
+    };
+
     if (isCorrect) {
       if (!question.retried) earnedXp += 10;
       if (feedbackEl && feedbackTitleEl && feedbackDetailEl) {
         feedbackEl.classList.add('is-correct');
         feedbackEl.hidden = false;
         feedbackTitleEl.textContent = 'மிகச் சிறப்பு!';
-        feedbackDetailEl.textContent = `${question.target.letter} (${question.target.roman}) · ${question.target.length}`;
+        renderFeedbackDetail(question.target);
       }
     } else {
       missedLetters.add(question.target.letter);
@@ -455,7 +527,7 @@ export async function mountLesson(root, { unitData, unitFile = null, lessonId, c
         feedbackEl.classList.add('is-wrong');
         feedbackEl.hidden = false;
         feedbackTitleEl.textContent = 'சரியான விடை:';
-        feedbackDetailEl.textContent = `${question.target.letter} (${question.target.roman}) · ${question.target.length}`;
+        renderFeedbackDetail(question.target);
       }
     }
 

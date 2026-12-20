@@ -179,16 +179,24 @@ function bindExploreScreen(root) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'vowel-card';
+    card.lang = 'en';
     card.setAttribute('aria-label', `${item.letter} (${item.roman}), ${item.length}`);
 
     const glyph = document.createElement('span');
     glyph.className = 'tt vowel-card-glyph';
+    glyph.lang = 'ta';
     glyph.textContent = item.letter;
     card.appendChild(glyph);
 
     const meta = document.createElement('span');
     meta.className = 'en vowel-card-meta';
-    meta.textContent = `${item.roman} · ${item.length === 'short' ? 'குறில்' : 'நெடில்'}`;
+    meta.lang = 'en';
+    const romanSpan = document.createElement('span');
+    romanSpan.textContent = item.roman;
+    const lenSpan = document.createElement('span');
+    lenSpan.lang = 'ta';
+    lenSpan.textContent = item.length === 'short' ? 'குறில்' : 'நெடில்';
+    meta.append(romanSpan, ' · ', lenSpan);
     card.appendChild(meta);
 
     card.addEventListener('click', () => {
@@ -196,10 +204,13 @@ function bindExploreScreen(root) {
       card.classList.add('is-playing');
       speakTamilLetter(item, getState().sound, (result) => {
         if (!statusEl) return;
+        const letterSpan = document.createElement('span');
+        letterSpan.lang = 'ta';
+        letterSpan.textContent = item.letter;
         if (result.source === 'recording') {
-          statusEl.textContent = `${item.letter} (${item.roman})`;
+          statusEl.replaceChildren(letterSpan, ` (${item.roman})`);
         } else {
-          statusEl.textContent = `${item.letter} (${item.roman}) · ${result.reason}`;
+          statusEl.replaceChildren(letterSpan, ` (${item.roman}) · ${result.reason}`);
         }
       }, unitData);
     });
@@ -233,6 +244,8 @@ function bindProfileScreen(root) {
       for (let i = 0; i < totalSlots; i += 1) {
         const slot = document.createElement('div');
         slot.className = `scroll-slot ${i < sealedCount ? 'is-sealed' : 'is-empty'}`;
+        slot.setAttribute('role', 'img');
+        slot.lang = 'en';
         if (i < sealedCount) {
           slot.innerHTML = createScrollIconSvg();
           slot.setAttribute('aria-label', `Scroll ${i + 1} sealed`);
@@ -248,10 +261,22 @@ function bindProfileScreen(root) {
     const textVal = root.querySelector('[data-setting-val="textSize"]');
     const soundVal = root.querySelector('[data-setting-val="sound"]');
 
-    if (langVal) langVal.textContent = state.lang === 'ta' ? 'தமிழ்' : 'English';
-    if (levelVal) levelVal.textContent = levelInfo.setting;
-    if (textVal) textVal.textContent = state.textSize === 'medium' ? 'நடுத்தரம்' : 'Large';
-    if (soundVal) soundVal.textContent = state.sound ? 'இயக்கம்' : 'Off';
+    if (langVal) {
+      langVal.textContent = state.lang === 'ta' ? 'தமிழ்' : 'English';
+      langVal.lang = state.lang === 'ta' ? 'ta' : 'en';
+    }
+    if (levelVal) {
+      levelVal.textContent = levelInfo.setting;
+      levelVal.lang = state.level === 'starter' ? 'ta' : 'en';
+    }
+    if (textVal) {
+      textVal.textContent = state.textSize === 'medium' ? 'நடுத்தரம்' : 'Large';
+      textVal.lang = state.textSize === 'medium' ? 'ta' : 'en';
+    }
+    if (soundVal) {
+      soundVal.textContent = state.sound ? 'இயக்கம்' : 'Off';
+      soundVal.lang = state.sound ? 'ta' : 'en';
+    }
 
     root.querySelectorAll('[data-theme-choice]').forEach((chip) => {
       const active = chip.dataset.themeChoice === state.theme;
